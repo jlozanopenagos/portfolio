@@ -1,0 +1,31 @@
+[
+  {
+    "date": "Febrero 2026 - Abril 2026",
+    "title": "Bootcamp en testing de videojuegos",
+    "company": "Globant",
+    "description": "Experiencia práctica en STLC (Software Testing Life Cycle), flujos de trabajo Agile y diseño de pruebas, incluyendo validación de mecánicas de juego, gestión del ciclo de vida de bugs y pruebas de rendimiento y usabilidad.",
+    "link": "https://tech-events.globant.com/es/",
+    "current": false
+  },
+  {
+    "date": "Julio 2025 - Diciembre 2025",
+    "title": "Curso de automatización de pruebas en Java",
+    "company": "Solvd.Laba ",
+    "description": "Curso de formación basado en Java que abarca código limpio, control de versiones y fundamentos de las pruebas de software y la automatización de pruebas.",
+    "link": "https://laba.solvd.com/test-automation"
+  },
+  {
+    "date": "Octubre 2025 - Diciembre 2025",
+    "title": "Bootcamp de desarrollo de software",
+    "company": "MinTIC & Talento Tech ",
+    "description": "Bootcamp de formación en tecnologías de desarrollo web, incluyendo HTML, CSS, JavaScript, Python y SQL para construir e interactuar con aplicaciones.",
+    "link": "https://talentotech.utinnova.co"
+  },
+  {
+    "date": "Junio 2021",
+    "title": "Pregrado en Informática",
+    "company": "Université Paris 8 ",
+    "description": "Pregrado en Informática con énfasis en el diseño de videojuegos.",
+    "link": "https://www.univ-paris8.fr/-Licence-Informatique-585-"
+  }
+]

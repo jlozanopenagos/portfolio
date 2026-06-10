@@ -1,0 +1,31 @@
+[
+  {
+    "date": "February 2026 - April 2026",
+    "title": "Game testing bootcamp",
+    "company": "Globant",
+    "description": "Practical experience in STLC, Agile workflows, and test design, including game mechanics validation, bug lifecycle management, and performance and usability testing.",
+    "link": "https://tech-events.globant.com/es/",
+    "current": false
+  },
+  {
+    "date": "July 2025 - December 2025",
+    "title": "Java test automation course",
+    "company": "Solvd.Laba ",
+    "description": "Java based training covering clean code, version control, and fundamentals of software testing and test automation.",
+    "link": "https://laba.solvd.com/test-automation"
+  },
+  {
+    "date": "October 2025 - December 2025",
+    "title": "Software development bootcamp",
+    "company": "MinTIC & Talento Tech ",
+    "description": "Core training in web development technologies, including HTML, CSS, JavaScript, Python, and SQL for building and interacting with applications.",
+    "link": "https://talentotech.utinnova.co"
+  },
+  {
+    "date": "June 2021",
+    "title": "Bachelor's in Computer Science",
+    "company": "Université Paris 8",
+    "description": "Major in Computer Science; minor in video game design.",
+    "link": "https://www.univ-paris8.fr/-Licence-Informatique-585-"
+  }
+]

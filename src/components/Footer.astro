@@ -1,0 +1,28 @@
+---
+const currentYear = new Date().getFullYear()
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.url.pathname);
+---
+
+<footer
+  class="opacity-80 mt-16 mb-10 w-full px-4 sm:px-6"
+>
+  <div
+    class="rounded-lg w-full container lg:max-w-4xl md:max-w-2xl mx-auto py-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+  >
+    <span class="text-xs sm:text-sm leading-relaxed text-center md:text-left text-zinc-800/90 dark:text-zinc-200/90"
+      >&copy; {currentYear}
+      <a href="https://www.linkedin.com/in/julian-lozano-penagos/" class="hover:underline" target="_blank" rel="noopener noreferrer">Julian Lozano</a>. {t.footer.basedOn} <a href="https://github.com/midudev/porfolio.dev" class="hover:underline" target="_blank" rel="noopener noreferrer">midudev</a>, {t.footer.customizedByMe}
+    </span>
+    <ul
+      class="flex flex-wrap justify-center md:justify-end items-center text-sm font-medium dark:text-white/90"
+    >
+      <li>
+        <a id="contacto" href="mailto:lozano.julian05@gmail.com" class="hover:underline"
+          >{t.footer.contact}</a
+        >
+      </li>
+    </ul>
+  </div>
+</footer>

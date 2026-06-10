@@ -1,0 +1,62 @@
+---
+import AboutMe from "@/components/AboutMe.astro";
+import Briefcase from "@/components/icons/Briefcase.astro";
+import CodeDots from "@/components/icons/CodeDots.astro";
+import Experience from "@/components/Experience.astro";
+import Hero from "@/components/Hero.astro";
+import Layout from "@/layouts/Layout.astro";
+import Projects from "@/components/Projects.astro";
+import SectionContainer from "@/components/SectionContainer.astro";
+import TitleSection from "@/components/TitleSection.astro";
+import UserHeart from "@/components/icons/UserHeart.astro";
+import { locales, type Locale } from "@/i18n/config";
+import { isLocale } from "@/i18n/utils";
+import { ui } from "@/i18n/ui";
+
+export const getStaticPaths = () => {
+  return locales.map((locale) => ({
+    params: { locale },
+  }));
+};
+
+const localeParam = Astro.params.locale ?? "en";
+if (!isLocale(localeParam)) {
+  return Astro.redirect("/en/");
+}
+
+const locale = localeParam as Locale;
+const t = ui[locale];
+---
+
+<Layout title={t.meta.title} description={t.meta.description}>
+  <main id="top" class="px-4">
+    <SectionContainer class="py-16 md:py-36">
+      <Hero />
+    </SectionContainer>
+    <div class="space-y-24">
+      <SectionContainer id="experience">
+        <TitleSection>
+          <Briefcase class="size-8" />
+          {t.sections.experience}
+        </TitleSection>
+        <Experience />
+      </SectionContainer>
+
+      <SectionContainer id="projects">
+        <TitleSection>
+          <CodeDots class="size-7" />
+          {t.sections.projects}
+        </TitleSection>
+        <Projects />
+      </SectionContainer>
+
+      <SectionContainer id="about-me">
+        <TitleSection>
+          <UserHeart class="size-8" />
+          {t.sections.about}
+        </TitleSection>
+        <AboutMe />
+      </SectionContainer>
+    </div>
+  </main>
+</Layout>

@@ -1,46 +1,105 @@
-# Astro Starter Kit: Basics
+# Portfolio - Astro + Tailwind
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal portfolio website built with Astro and Tailwind CSS, focused on presenting profile, experience, and projects in a clean and multilingual format.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## General Description
 
-## 🚀 Project Structure
+This project is a modern personal portfolio for & by Julian Lozano.
 
-Inside of your Astro project, you'll see the following folders and files:
+Main goals:
+- Present professional profile and contact channels.
+- Show academic/professional experience in a timeline-like format.
+- Showcase selected projects with links, repository, images, and tags.
+- Support multiple languages (English, Spanish, French).
+- Provide light/dark/system theme switching.
+
+Tech stack:
+- Astro 6
+- Tailwind CSS 4
+- TypeScript
+- Astro i18n routing
+
+## Project Structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+portfolio/
+|- public/
+|  |- projects/                 # Static images used by project cards
+|- src/
+|  |- assets/                   # Local assets
+|  |- components/               # Reusable Astro UI components
+|  |  |- icons/                 # SVG/icon Astro components
+|  |  |- Hero.astro             # Main presentation section
+|  |  |- Header.astro           # Navigation + language + theme controls
+|  |  |- Projects.astro         # Project listing section
+|  |  |- Experience.astro       # Experience section
+|  |  |- ...
+|  |- data/                     # Localized JSON content for projects/experience
+|  |  |- projects.en.json
+|  |  |- projects.es.json
+|  |  |- projects.fr.json
+|  |  |- experience.en.json
+|  |  |- experience.es.json
+|  |  |- experience.fr.json
+|  |- i18n/                     # Locale config, dictionary and helpers
+|  |  |- config.ts
+|  |  |- ui.ts
+|  |  |- utils.ts
+|  |- layouts/
+|  |  |- Layout.astro           # Global shell, metadata, theme init, transitions
+|  |- pages/
+|  |  |- index.astro            # Root entry page
+|  |  |- [locale]/index.astro   # Locale route page (en/es/fr)
+|  |- styles/
+|  |  |- global.css             # Global Tailwind and shared styles
+|- astro.config.mjs             # Astro config, i18n, integrations
+|- tailwind.config.mjs          # Tailwind config
+|- tsconfig.json
+|- package.json
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## How Routing and i18n Work
 
-## 🧞 Commands
+- Locales are defined in `src/i18n/config.ts` as `en`, `es`, `fr`.
+- Locale dictionaries live in `src/i18n/ui.ts`.
+- Helper utilities in `src/i18n/utils.ts` detect locale from URL path and generate locale-safe routes.
+- Astro i18n is configured in `astro.config.mjs` with prefixed default locale, so URLs are:
+	- `/en/`
+	- `/es/`
+	- `/fr/`
 
-All commands are run from the root of the project, from a terminal:
+## Theme and UI Behavior
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- Theme options: light, dark, system.
+- Theme preference is persisted in localStorage under `theme`.
+- Initial theme is applied in `Layout.astro` before first paint to reduce flash.
+- Theme selector is in `src/components/ThemeToggle.astro`.
+- Header includes:
+	- Section navigation
+	- Language switcher
+	- Theme toggle menu
 
-## 👀 Want to learn more?
+## Content Editing Guide
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+To update portfolio content:
+
+- Hero text and general UI labels:
+	- Edit translation keys in `src/i18n/ui.ts`.
+
+- Experience section content:
+	- Edit `src/data/experience.en.json`, `src/data/experience.es.json`, `src/data/experience.fr.json`.
+
+- Projects section content:
+	- Edit `src/data/projects.en.json`, `src/data/projects.es.json`, `src/data/projects.fr.json`.
+	- Add/update project images in `public/projects/`.
+
+Tip: keep the same data structure across all locale JSON files to avoid rendering issues.
+
+## Important Notes
+
+- The project uses Astro View Transitions (`ClientRouter`) for smooth navigation.
+
+- Emoji rendering is handled with Twemoji in `Layout.astro` and re-parsed on page load events.
+
+- Robots.txt is generated via `astro-robots-txt` integration.
+

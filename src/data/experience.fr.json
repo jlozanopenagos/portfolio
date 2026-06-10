@@ -1,0 +1,31 @@
+[
+  {
+    "date": "Fevrier 2026 - Avril 2026",
+    "title": "Bootcamp de test de jeux vidéo",
+    "company": "Globant",
+    "description": "Expérience pratique en STLC, flux de travail Agile et conception de tests, incluant la validation des mécaniques de jeu, la gestion du cycle de vie des bugs, ainsi que des tests de performance et d'utilisabilité.",
+    "link": "https://tech-events.globant.com/es/",
+    "current": false
+  },
+  {
+    "date": "Juillet 2025 - Décembre 2025",
+    "title": "Cours d'automatisation des tests Java",
+    "company": "Solvd.Laba ",
+    "description": "Formation basée sur Java couvrant le clean code, le contrôle de version et les fondamentaux du test logiciel et de l'automatisation des tests.",
+    "link": "https://laba.solvd.com/test-automation"
+  },
+  {
+    "date": "Octobre 2025 - Décembre 2025",
+    "title": "Bootcamp de développement logiciel",
+    "company": "MinTIC & Talento Tech ",
+    "description": "Formation de base aux technologies de développement web, incluant HTML, CSS, JavaScript, Python et SQL pour construire des applications et interagir avec elles.",
+    "link": "https://talentotech.utinnova.co"
+  },
+  {
+    "date": "Juin 2021",
+    "title": "Licence en informatique",
+    "company": "Université Paris 8 ",
+    "description": "Majeure en informatique et mineure en conception de jeux vidéo.",
+    "link": "https://www.univ-paris8.fr/-Licence-Informatique-585-"
+  }
+]

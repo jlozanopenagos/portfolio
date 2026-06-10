@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Pocket Professor – aplicación web de simulación financiera personal",
+    "description": "Desarrollada como parte de un proyecto colaborativo en el Bootcamp de MinTIC de 2025, Pocket Professor es una aplicación web que ayuda a entender estrategias de ahorro mediante simulaciones interactivas y visualización de escenarios financieros.",
+    "link": "https://jlozanopenagos.github.io/pocket-professor/frontend/index",
+    "github": "https://github.com/jlozanopenagos/pocket-professor",
+    "image": "/projects/pocket_professor.webp",
+    "tags": ["NEXT", "TAILWIND", "HTML", "CSS", "JAVASCRIPT", "PYTHON"]
+  },
+  {
+    "title": "Portafolio personal - Sitio web de presentación de desarrollador",
+    "description": "Un sitio web de portafolio moderno que presenta mis proyectos, habilidades técnicas y experiencia. Diseñado para destacar mis capacidades como desarrollador y crear una presencia profesional sólida para reclutadores y clientes.",
+    "link": "https://jlozanopenagos.github.io/pocket-professor/frontend/index",
+    "image": "/projects/portfolio.webp",
+    "tags": ["NEXT", "TAILWIND"]
+  }
+]

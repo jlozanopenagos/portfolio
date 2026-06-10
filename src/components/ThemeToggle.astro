@@ -1,0 +1,187 @@
+---
+import SunIcon from "./icons/Sun.astro"
+import MoonIcon from "./icons/Moon.astro"
+import SystemIcon from "./icons/System.astro"
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.url.pathname);
+
+const THEMES = [
+  { key: "light", label: t.theme.light },
+  { key: "dark", label: t.theme.dark },
+  { key: "system", label: t.theme.system },
+]
+---
+
+<div class="relative ml-1 mr-1">
+  <button
+    id="theme-toggle-btn"
+    class="appearance-none border-none flex hover:scale-125 transition"
+  >
+    <span class="sr-only">{t.theme.chooseTheme}</span>
+    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
+    <MoonIcon
+      id="dark"
+      class="theme-toggle-icon absolute size-5 transition-all"
+    />
+    <SystemIcon
+      id="system"
+      class="theme-toggle-icon absolute size-5 transition-all"
+    />
+  </button>
+  <div
+    id="themes-menu"
+    class="fixed hidden scale-80 text-sm p-1 min-w-32 rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md z-50"
+  >
+    <ul>
+      {
+        THEMES.map((theme) => (
+          <li data-theme={theme.key} class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
+            {theme.label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  #themes-menu.open {
+    display: block;
+    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  @keyframes scale-up-center {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  type ThemePreference = "dark" | "light" | "system"
+
+  const DARK: ThemePreference = "dark"
+  const LIGHT: ThemePreference = "light"
+  const SYSTEM: ThemePreference = "system"
+  const THEME_STORAGE_KEY = "theme"
+
+  let remove: (() => void) | null = null
+  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
+
+  const getThemePreference = (): ThemePreference => {
+    if (typeof localStorage !== "undefined") {
+      return (localStorage.getItem(THEME_STORAGE_KEY) as ThemePreference) ?? SYSTEM
+    }
+
+    return matchMedia.matches ? DARK : LIGHT
+  }
+
+  const updateIcon = (themePreference: ThemePreference): void => {
+    document.querySelectorAll<HTMLElement>(".theme-toggle-icon").forEach((element) => {
+      element.style.scale = element.id === themePreference ? "1" : "0"
+    })
+  }
+
+  const updateTheme = (): void => {
+    if (remove != null) {
+      remove()
+    }
+    matchMedia.addEventListener("change", updateTheme)
+    remove = () => {
+      matchMedia.removeEventListener("change", updateTheme)
+    }
+
+    const themePreference = getThemePreference()
+    const isDark =
+      themePreference === DARK ||
+      (themePreference === SYSTEM && matchMedia.matches)
+
+    updateIcon(themePreference)
+    document.documentElement.classList.toggle("dark", isDark)
+  }
+
+  updateTheme()
+
+  let abortController: AbortController | null = null
+
+  const getElements = () => {
+    const themesMenu = document.getElementById("themes-menu") as HTMLDivElement | null
+    const themeToggleButton = document.getElementById("theme-toggle-btn") as HTMLButtonElement | null
+    return { themesMenu, themeToggleButton }
+  }
+
+  const positionThemesMenu = (themesMenu: HTMLDivElement, themeToggleButton: HTMLButtonElement) => {
+    const spacing = 8
+    const viewportPadding = 8
+    const buttonRect = themeToggleButton.getBoundingClientRect()
+    const menuRect = themesMenu.getBoundingClientRect()
+
+    // Prefer opening to the left of the trigger and vertically centered.
+    const preferredLeft = buttonRect.left - menuRect.width - spacing
+    const fallbackLeft = buttonRect.right + spacing
+    const hasSpaceOnLeft = preferredLeft >= viewportPadding
+    const rawLeft = hasSpaceOnLeft ? preferredLeft : fallbackLeft
+    const left = Math.max(viewportPadding, Math.min(rawLeft, window.innerWidth - menuRect.width - viewportPadding))
+
+    const rawTop = buttonRect.bottom + spacing
+    const top = Math.max(viewportPadding, Math.min(rawTop, window.innerHeight - menuRect.height - viewportPadding))
+
+    themesMenu.style.left = `${left}px`
+    themesMenu.style.top = `${top}px`
+  }
+
+  const attachListeners = () => {
+    abortController?.abort()
+    abortController = new AbortController()
+    const { signal } = abortController
+    const { themesMenu, themeToggleButton } = getElements()
+
+    if (!themesMenu || !themeToggleButton) {
+      return
+    }
+
+    document.addEventListener("click", () => themesMenu.classList.remove("open"), { signal })
+
+    themeToggleButton.addEventListener("click", (e) => {
+      e.stopPropagation()
+      const isClosed = !themesMenu.classList.contains("open")
+      themesMenu.classList.toggle("open", isClosed)
+      if (isClosed) {
+        positionThemesMenu(themesMenu, themeToggleButton)
+      }
+    }, { signal })
+
+    window.addEventListener("resize", () => {
+      if (themesMenu.classList.contains("open")) {
+        positionThemesMenu(themesMenu, themeToggleButton)
+      }
+    }, { signal })
+
+    document.querySelectorAll<HTMLLIElement>(".themes-menu-option").forEach((element) => {
+      element.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement
+        const theme = target.dataset.theme as ThemePreference
+        if (!theme) {
+          return
+        }
+        localStorage.setItem(THEME_STORAGE_KEY, theme)
+        updateTheme()
+      }, { signal })
+    })
+  }
+
+  attachListeners()
+
+  document.addEventListener('astro:after-swap', () => {
+    updateTheme();
+    attachListeners();
+    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  })
+</script>

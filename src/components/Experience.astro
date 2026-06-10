@@ -1,0 +1,27 @@
+---
+import ExperienceItem from "./ExperienceItem.astro"
+import experienceEn from "@/data/experience.en.json";
+import experienceEs from "@/data/experience.es.json";
+import experienceFr from "@/data/experience.fr.json";
+import { getLocaleFromPath, useTranslations } from "@/i18n/utils";
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const t = useTranslations(Astro.url.pathname);
+const experienceByLocale = {
+  en: experienceEn,
+  es: experienceEs,
+  fr: experienceFr,
+};
+
+const experience = experienceByLocale[locale];
+---
+
+<ol class="relative mt-16" aria-label={t.experience.listAriaLabel}>
+  {
+    experience.map((exp, i) => (
+      <li class="anim-fade-in" style={`animation-delay: ${i * 150}ms`}>
+        <ExperienceItem {...exp} />
+      </li>
+    ))
+  }
+</ol>
