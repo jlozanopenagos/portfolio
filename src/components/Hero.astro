@@ -6,7 +6,7 @@ import CVIcon from "@/components/icons/CV.astro";
 import MailIcon from "@/components/icons/Mail.astro";
 import SparklesIcon from "@/components/icons/Sparkles.astro";
 import SocialButton from "@/components/SocialButton.astro";
-import { useTranslations } from "@/i18n/utils";
+import { useTranslations, withBase } from "@/i18n/utils";
 
 const t = useTranslations(Astro.url.pathname);
 ---
@@ -22,7 +22,7 @@ const t = useTranslations(Astro.url.pathname);
       </div>
       <img
         class="relative rounded-full shadow-2xl size-30 ring-2 ring-yellow-400/60 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
-        src="/personal_image.webp"
+        src={withBase("/personal_image.webp")}
         alt={t.hero.imageAlt}
       />
     </div>
@@ -64,7 +64,7 @@ const t = useTranslations(Astro.url.pathname);
       <GitHubIcon class="size-4" />
       GitHub
     </SocialButton>
-    <SocialButton href="/Lozano_Julian_CV_Eng.pdf" download>
+    <SocialButton href={withBase("/Lozano_Julian_CV_Eng.pdf")} download>
       <CVIcon class="size-4" />
       CV
     </SocialButton>

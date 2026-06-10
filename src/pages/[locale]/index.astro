@@ -10,7 +10,7 @@ import SectionContainer from "@/components/SectionContainer.astro";
 import TitleSection from "@/components/TitleSection.astro";
 import UserHeart from "@/components/icons/UserHeart.astro";
 import { locales, type Locale } from "@/i18n/config";
-import { isLocale } from "@/i18n/utils";
+import { isLocale, localePath } from "@/i18n/utils";
 import { ui } from "@/i18n/ui";
 
 export const getStaticPaths = () => {
@@ -21,7 +21,7 @@ export const getStaticPaths = () => {
 
 const localeParam = Astro.params.locale ?? "en";
 if (!isLocale(localeParam)) {
-  return Astro.redirect("/en/");
+  return Astro.redirect(localePath("en"));
 }
 
 const locale = localeParam as Locale;

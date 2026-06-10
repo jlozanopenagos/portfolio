@@ -13,7 +13,7 @@ import LinkButton from "./LinkButton.astro"
 import projectsEn from "@/data/projects.en.json";
 import projectsEs from "@/data/projects.es.json";
 import projectsFr from "@/data/projects.fr.json";
-import { getLocaleFromPath, useTranslations } from "@/i18n/utils";
+import { getLocaleFromPath, useTranslations, withBase } from "@/i18n/utils";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const t = useTranslations(Astro.url.pathname);
@@ -69,6 +69,7 @@ const TAGS: Record<string, { name: string; class: string; icon: any }> = {
 
 const PROJECTS = projectsData.map((project) => ({
   ...project,
+  image: project.image.startsWith("/") ? withBase(project.image) : project.image,
   tags: project.tags.map((key) => TAGS[key]),
 }))
 ---
