@@ -61,16 +61,16 @@ export type TranslationDictionary = {
 export const ui: Record<Locale, TranslationDictionary> = {
   en: {
     meta: {
-      title: "Julian Lozano's Portfolio - QA Engineer & Automation Specialist",
+      title: "Julian Lozano's portfolio - QA engineer & automation specialist",
       description: "Hire Julian Lozano for testing and automation solutions.",
     },
     nav: {
-      home: "Home",
-      experience: "Background",
-      projects: "Projects",
-      about: "About Me",
-      contact: "Contact",
-      languageLabel: "Language",
+      home: "home",
+      experience: "background",
+      projects: "projects",
+      about: "about me",
+      contact: "contact",
+      languageLabel: "language",
     },
     sections: {
       experience: "Academic background & experience",
@@ -80,7 +80,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     hero: {
       imageAlt:
         "Julian Lozano wearing sunglasses sits casually by a sunlit window with a brick wall background, smiling confidently",
-      openToWork: "Open to Work!",
+      openToWork: "Open to work!",
       greeting: "Hi, I'm",
       role: "QA Engineer",
       introPrefix: "based in Bogota, Colombia",
@@ -89,7 +89,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       introSuffix:
         "applications, ensuring quality, reliability, and a great user experience.",
       socialAriaLabel: "Social links and contact",
-      contact: "Contact Me",
+      contact: "Contact me",
     },
     about: {
       imageAlt:
@@ -116,29 +116,29 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contact",
     },
     theme: {
-      chooseTheme: "Choose theme",
-      light: "Light",
-      dark: "Dark",
-      system: "System",
+      chooseTheme: "choose theme",
+      light: "light",
+      dark: "dark",
+      system: "system",
     },
   },
   es: {
     meta: {
-      title: "Portafolio de Julian Lozano - Ingeniero QA y especialista en automatización",
+      title: "Portafolio de Julian Lozano - ingeniero QA y especialista en automatización",
       description: "Contrata a Julian Lozano para soluciones de testing y automatización.",
     },
     nav: {
-      home: "Inicio",
-      experience: "Trayectoria",
-      projects: "Proyectos",
-      about: "Sobre mi",
-      contact: "Contacto",
-      languageLabel: "Idioma",
+      home: "inicio",
+      experience: "trayectoria",
+      projects: "proyectos",
+      about: "sobre mí",
+      contact: "contacto",
+      languageLabel: "idioma",
     },
     sections: {
       experience: "Formación académica y experiencia",
       projects: "Proyectos",
-      about: "Sobre mi",
+      about: "Sobre mí",
     },
     hero: {
       imageAlt:
@@ -179,24 +179,24 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contacto",
     },
     theme: {
-      chooseTheme: "Elegir tema",
-      light: "Claro",
-      dark: "Oscuro",
-      system: "Sistema",
+      chooseTheme: "elegir tema",
+      light: "claro",
+      dark: "oscuro",
+      system: "sistema",
     },
   },
   fr: {
     meta: {
-      title: "Portfolio de Julian Lozano - Ingénieur QA et Spécialiste en Automatisation",
+      title: "Portfolio de Julian Lozano - ingénieur QA et spécialiste en automatisation",
       description: "Engagez Julian Lozano pour des solutions de test et d'automatisation.",
     },
     nav: {
-      home: "Accueil",
-      experience: "Parcours",
-      projects: "Projets",
-      about: "À propos",
-      contact: "Contact",
-      languageLabel: "Langue",
+      home: "accueil",
+      experience: "parcours",
+      projects: "projets",
+      about: "à propos",
+      contact: "contact",
+      languageLabel: "langue",
     },
     sections: {
       experience: "Parcours académique et expérience",
@@ -242,10 +242,10 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contact",
     },
     theme: {
-      chooseTheme: "Choisir le thème",
-      light: "Clair",
-      dark: "Sombre",
-      system: "Système",
+      chooseTheme: "choisir le thème",
+      light: "clair",
+      dark: "sombre",
+      system: "système",
     },
   },
 };

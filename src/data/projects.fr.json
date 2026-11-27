@@ -1,6 +1,6 @@
 [
   {
-    "title": "Local AI Short Videos",
+    "title": "Local AI short videos",
     "description": "Projet indépendant en Python pour générer des vidéos éducatives verticales. Le dépôt contient le flux de génération et une suite de tests automatisés.",
     "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
     "image": "/projects/local-ai-short-videos.webp",
