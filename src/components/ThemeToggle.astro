@@ -16,7 +16,10 @@ const THEMES = [
 <div class="relative ml-1 mr-1">
   <button
     id="theme-toggle-btn"
-    class="flex size-11 items-center justify-center rounded-full transition-colors hover:text-amber-800 sm:size-auto dark:hover:text-amber-300"
+    type="button"
+    aria-expanded="false"
+    aria-controls="themes-menu"
+    class="flex size-11 items-center justify-center rounded-full transition hover:text-amber-800 sm:size-auto sm:hover:scale-125 dark:hover:text-amber-300"
   >
     <span class="sr-only">{t.theme.chooseTheme}</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
@@ -31,13 +34,15 @@ const THEMES = [
   </button>
   <div
     id="themes-menu"
-    class="fixed hidden scale-80 text-sm p-1 min-w-32 rounded-md border border-gray-100 bg-white dark:bg-gray-900 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md z-50"
+    class="absolute right-0 top-full z-10 mt-2 hidden min-w-32 origin-top-right rounded-md border border-gray-200 bg-white p-1 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-900"
   >
     <ul>
       {
         THEMES.map((theme) => (
-          <li data-theme={theme.key} class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme.label}
+          <li>
+            <button type="button" data-theme={theme.key} class="themes-menu-option block w-full rounded-sm px-2 py-1.5 text-left hover:bg-gray-100 dark:hover:bg-gray-800">
+              {theme.label}
+            </button>
           </li>
         ))
       }
@@ -48,20 +53,9 @@ const THEMES = [
 <style>
   #themes-menu.open {
     display: block;
-    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+
   }
 
-  @keyframes scale-up-center {
-    from {
-      transform: scale(0.8);
-      opacity: 0;
-    }
-
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
 </style>
 
 <script>
@@ -117,26 +111,6 @@ const THEMES = [
     return { themesMenu, themeToggleButton }
   }
 
-  const positionThemesMenu = (themesMenu: HTMLDivElement, themeToggleButton: HTMLButtonElement) => {
-    const spacing = 8
-    const viewportPadding = 8
-    const buttonRect = themeToggleButton.getBoundingClientRect()
-    const menuRect = themesMenu.getBoundingClientRect()
-
-    // Prefer opening to the left of the trigger and vertically centered.
-    const preferredLeft = buttonRect.left - menuRect.width - spacing
-    const fallbackLeft = buttonRect.right + spacing
-    const hasSpaceOnLeft = preferredLeft >= viewportPadding
-    const rawLeft = hasSpaceOnLeft ? preferredLeft : fallbackLeft
-    const left = Math.max(viewportPadding, Math.min(rawLeft, window.innerWidth - menuRect.width - viewportPadding))
-
-    const rawTop = buttonRect.bottom + spacing
-    const top = Math.max(viewportPadding, Math.min(rawTop, window.innerHeight - menuRect.height - viewportPadding))
-
-    themesMenu.style.left = `${left}px`
-    themesMenu.style.top = `${top}px`
-  }
-
   const attachListeners = () => {
     abortController?.abort()
     abortController = new AbortController()
@@ -147,32 +121,33 @@ const THEMES = [
       return
     }
 
-    document.addEventListener("click", () => themesMenu.classList.remove("open"), { signal })
+    const setOpen = (open: boolean) => {
+      themesMenu.classList.toggle("open", open)
+      themeToggleButton.setAttribute("aria-expanded", String(open))
+    }
 
-    themeToggleButton.addEventListener("click", (e) => {
-      e.stopPropagation()
-      const isClosed = !themesMenu.classList.contains("open")
-      themesMenu.classList.toggle("open", isClosed)
-      if (isClosed) {
-        positionThemesMenu(themesMenu, themeToggleButton)
+    document.addEventListener("click", () => setOpen(false), { signal })
+    themeToggleButton.addEventListener("click", (event) => {
+      event.stopPropagation()
+      setOpen(!themesMenu.classList.contains("open"))
+    }, { signal })
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && themesMenu.classList.contains("open")) {
+        setOpen(false)
+        themeToggleButton.focus()
       }
     }, { signal })
 
-    window.addEventListener("resize", () => {
-      if (themesMenu.classList.contains("open")) {
-        positionThemesMenu(themesMenu, themeToggleButton)
-      }
-    }, { signal })
-
-    document.querySelectorAll<HTMLLIElement>(".themes-menu-option").forEach((element) => {
-      element.addEventListener("click", (e) => {
-        const target = e.target as HTMLElement
-        const theme = target.dataset.theme as ThemePreference
+    themesMenu.querySelectorAll<HTMLButtonElement>(".themes-menu-option").forEach((element) => {
+      element.addEventListener("click", () => {
+        const theme = element.dataset.theme as ThemePreference
         if (!theme) {
           return
         }
         localStorage.setItem(THEME_STORAGE_KEY, theme)
         updateTheme()
+        setOpen(false)
+        themeToggleButton.focus()
       }, { signal })
     })
   }
