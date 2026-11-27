@@ -110,7 +110,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Code",
       preview: "Preview",
       imagePending: "Screenshot pending",
-      shortsWorkflow: "The auditor and video pipeline share 16 Google Sheets for script review, production, and release planning. Watch the shorts on YouTube by language.",
+      shortsWorkflow: "The pipeline shares 16 Google Sheets with the auditor. Watch the shorts on YouTube:",
     },
     footer: {
       basedOn: "Based on a template by",
@@ -174,7 +174,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Código",
       preview: "Demo",
       imagePending: "Captura pendiente",
-      shortsWorkflow: "El auditor y el pipeline de video comparten 16 hojas de cálculo de Google para revisar guiones, producir videos y planificar su publicación. Mira los shorts en YouTube por idioma.",
+      shortsWorkflow: "El pipeline comparte 16 hojas de Google con el auditor. Shorts en YouTube:",
     },
     footer: {
       basedOn: "Basado en una plantilla de",
@@ -238,7 +238,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Code",
       preview: "Aperçu",
       imagePending: "Capture à venir",
-      shortsWorkflow: "L’auditeur et le pipeline vidéo utilisent les mêmes 16 feuilles Google Sheets pour réviser les scripts, produire les vidéos et planifier les sorties. Retrouvez les shorts sur YouTube par langue.",
+      shortsWorkflow: "Le pipeline partage 16 feuilles Google Sheets avec l’auditeur. Shorts sur YouTube :",
     },
     footer: {
       basedOn: "Basé sur un modèle de",

@@ -1,7 +1,7 @@
 [
   {
     "title": "Local AI short videos",
-    "description": "Python pipeline that generates and assembles vertical videos for Titoslingoverse. It reads script revisions from Google Sheets and includes automated tests.",
+    "description": "Python pipeline that generates and assembles vertical videos for Tito's Lingoverse. It reads script revisions from Google Sheets and includes automated tests.",
     "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
     "image": "/projects/local-ai-short-videos.webp",
     "tags": [
