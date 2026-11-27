@@ -2,10 +2,15 @@
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"a"> {
-  primary?: boolean;
+  variant?: "neutral" | "primary" | "amber";
 }
 
-const { primary = false, target = "_blank", rel = "noopener noreferrer", ...attrs } = Astro.props;
+const { variant = "neutral", target = "_blank", rel = "noopener noreferrer", ...attrs } = Astro.props;
+const styles = {
+  neutral: "border-gray-300 bg-gray-50 text-gray-800 hover:border-gray-400 hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:border-gray-600 dark:hover:bg-gray-800",
+  primary: "border-violet-800 bg-violet-800 text-white hover:border-violet-900 hover:bg-violet-900 dark:border-violet-300 dark:bg-violet-300 dark:text-violet-950 dark:hover:border-violet-200 dark:hover:bg-violet-200",
+  amber: "border-amber-300 bg-amber-100 text-amber-950 hover:border-amber-400 hover:bg-amber-200 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100 dark:hover:border-amber-600 dark:hover:bg-amber-900",
+};
 ---
 
 <a
@@ -14,9 +19,7 @@ const { primary = false, target = "_blank", rel = "noopener noreferrer", ...attr
   {rel}
   class:list={[
     "inline-flex min-h-11 max-w-fit items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition-colors motion-reduce:transition-none",
-    primary
-      ? "border-violet-800 bg-violet-800 text-white hover:border-violet-900 hover:bg-violet-900 dark:border-violet-300 dark:bg-violet-300 dark:text-violet-950 dark:hover:border-violet-200 dark:hover:bg-violet-200"
-      : "border-gray-300 bg-gray-50 text-gray-800 hover:border-gray-400 hover:bg-gray-200 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100 dark:hover:border-gray-600 dark:hover:bg-gray-800",
+    styles[variant],
   ]}
 >
   <slot />
