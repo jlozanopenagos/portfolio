@@ -1,4 +1,5 @@
 ---
+import ArrowRight from "@/components/icons/ArrowRight.astro";
 import Badge from "@/components/Badge.astro";
 import GitHubIcon from "@/components/icons/GitHub.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
@@ -6,12 +7,12 @@ import CVIcon from "@/components/icons/CV.astro";
 import MailIcon from "@/components/icons/Mail.astro";
 import SparklesIcon from "@/components/icons/Sparkles.astro";
 import SocialButton from "@/components/SocialButton.astro";
-import { useTranslations, withBase } from "@/i18n/utils";
+import { localePath, getLocaleFromPath, useTranslations, withBase } from "@/i18n/utils";
 
 const t = useTranslations(Astro.url.pathname);
 ---
 
-<div class="max-w-xl">
+<div class="max-w-2xl">
   <div class="anim-fade-in flex gap-4 mb-6 items-center">
     <!-- Avatar with ambient glow -->
     <div class="relative shrink-0">
@@ -21,7 +22,7 @@ const t = useTranslations(Astro.url.pathname);
       >
       </div>
       <img
-        class="relative rounded-full shadow-2xl size-30 ring-2 ring-yellow-400/60 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
+        class="relative rounded-full shadow-2xl size-24 md:size-30 ring-2 ring-yellow-400/60 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
         src={withBase("/personal_image.webp")}
         alt={t.hero.imageAlt}
       />
@@ -37,21 +38,25 @@ const t = useTranslations(Astro.url.pathname);
   </div>
 
   <h1
-    class="anim-fade-in anim-delay-1 text-3xl font-bold tracking-tight text-gray-800 sm:text-4xl sm:whitespace-nowrap md:text-5xl dark:text-white"
+    class="anim-fade-in anim-delay-1 text-3xl font-bold tracking-tight text-gray-800 sm:text-4xl md:text-5xl dark:text-white"
   >
     {t.hero.greeting} <span class="gradient-name">Julian Lozano</span>
   </h1>
 
   <p
-    class="anim-fade-in anim-delay-2 mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
+    class="anim-fade-in anim-delay-2 mt-4 max-w-xl text-lg md:mt-6 md:text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
   >
     <strong>{t.hero.role}</strong> {t.hero.introPrefix} 🇨🇴 - {t.hero.introMiddle} <strong>{t.hero.introFocus}</strong> {t.hero.introSuffix}
   </p>
 
   <nav
-    class="anim-fade-in anim-delay-3 flex flex-wrap gap-4 mt-8"
+    class="anim-fade-in anim-delay-3 flex flex-wrap items-center gap-3 mt-6 md:mt-8"
     aria-label={t.hero.socialAriaLabel}
   >
+    <a href={localePath(getLocaleFromPath(Astro.url.pathname), "/#projects")} class="inline-flex min-h-11 items-center gap-2 rounded-full bg-violet-800 px-4 font-semibold text-white transition-colors hover:bg-violet-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 dark:bg-violet-300 dark:text-violet-950 dark:hover:bg-violet-200 dark:focus-visible:outline-violet-300">
+      {t.nav.projects}
+      <ArrowRight class="size-4" aria-hidden="true" />
+    </a>
     <SocialButton href="mailto:lozano.julian05@gmail.com">
       <MailIcon class="size-4" />
       {t.hero.contact}

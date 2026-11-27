@@ -36,135 +36,106 @@ const navItems = [
 ]
 ---
 
-<header
-  class="fixed top-0 z-10 w-full mx-auto mt-4 px-2"
->
-  <div class="w-full overflow-x-auto no-scrollbar">
-    <nav
-      class="header-nav mx-auto flex w-max min-w-max gap-x-1 px-4 py-1.5 text-sm font-medium rounded-full text-gray-600 dark:text-gray-300 justify-center items-center border border-transparent"
-    >
-    {
-      navItems.map((link) => (
+<header class="fixed inset-x-0 top-0 z-20 px-3 pt-3 md:pt-4">
+  <nav class="header-nav relative mx-auto flex w-full max-w-sm items-center justify-between gap-2 rounded-2xl px-2 py-1 text-sm font-medium text-gray-700 md:w-fit md:max-w-none md:rounded-full md:px-3 dark:text-gray-200">
+    <a class="nav-link inline-flex px-3" href={navItems[0].url} data-section-link="top" aria-label={t.nav.home}>
+      <HomeIcon class="size-5" />
+    </a>
+    <a class="nav-link inline-flex px-3 md:hidden" href={navItems[2].url} data-section-link="projects">{t.nav.projects}</a>
+    <button type="button" id="site-menu-toggle" class="nav-link px-3 md:hidden" aria-expanded="false" aria-controls="site-menu">
+      {t.nav.menu}
+    </button>
+    <div id="site-menu" class="header-nav absolute inset-x-0 top-full mt-2 hidden flex-col gap-2 rounded-xl p-3 md:static md:mt-0 md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:bg-transparent md:p-0 md:shadow-none dark:md:bg-transparent">
+      {navItems.slice(1).map((link) => (
         <a
-            class="nav-link relative inline-flex shrink-0 items-center justify-center px-3 py-1.5 rounded-full transition-colors duration-200 hover:text-yellow-500 dark:hover:text-yellow-400"
-          aria-label={link.label}
+          class:list={["nav-link px-3", link.label === "projects" ? "hidden md:inline-flex" : "inline-flex"]}
+          data-section-link={link.label === "contact" ? undefined : link.label}
           href={link.url}
-          target={link.url.startsWith("mailto:") ? "_blank" : undefined}
-          rel={link.url.startsWith("mailto:") ? "noopener noreferrer" : undefined}
-        >
-            {link.label === "home" ? <HomeIcon class="size-5" /> : link.title}
-        </a>
-      ))
-    }
-    <div class="ml-2 pl-2 border-l border-gray-300/30 dark:border-white/10 flex shrink-0 items-center gap-1">
-      <span class="sr-only">{t.nav.languageLabel}</span>
-      {
-        locales.map((locale) => (
+        >{link.title}</a>
+      ))}
+      <div class="flex items-center justify-between gap-1 border-t border-gray-200 pt-2 md:ml-1 md:border-t-0 md:border-l md:pt-0 md:pl-2 dark:border-gray-700">
+        <span class="sr-only">{t.nav.languageLabel}</span>
+        {locales.map((locale) => (
           <a
             href={localePath(locale)}
-            class={`px-1.5 py-1 rounded-md text-xs transition-colors ${locale === currentLocale ? "text-yellow-600 dark:text-yellow-400 bg-yellow-400/10" : "hover:text-yellow-500 dark:hover:text-yellow-400"}`}
+            class:list={["nav-link inline-flex px-2 text-xs", locale === currentLocale && "nav-current"]}
             aria-current={locale === currentLocale ? "page" : undefined}
             aria-label={localeLabels[locale]}
-          >
-            {locale.toUpperCase()}
-          </a>
-        ))
-      }
+          >{locale.toUpperCase()}</a>
+        ))}
+        <ThemeToggle />
+      </div>
     </div>
-    <div class="ml-2 pl-2 border-l border-gray-300/30 dark:border-white/10 shrink-0">
-      <ThemeToggle />
-    </div>
-    </nav>
-  </div>
+  </nav>
 </header>
+
+<style>
+  @reference "../styles/global.css";
+  .header-nav {
+    @apply border border-gray-200 bg-white/95 shadow-sm dark:border-gray-800 dark:bg-gray-950/95;
+  }
+
+  @media (width >= 48rem) {
+    #site-menu {
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  .nav-link {
+    @apply min-h-11 items-center justify-center rounded-full transition-colors hover:text-amber-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 dark:hover:text-amber-300 dark:focus-visible:outline-amber-300;
+  }
+
+  .nav-current,
+  .nav-link[aria-current="location"] {
+    @apply bg-amber-100 text-amber-900 dark:bg-amber-400/10 dark:text-amber-300;
+  }
+</style>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
+    const toggle = document.querySelector<HTMLButtonElement>("#site-menu-toggle")
+    const menu = document.querySelector("#site-menu")
+    const header = toggle?.closest("header")
+    if (!toggle || !menu || !header) return
 
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.remove("text-gray-600", "dark:text-gray-300")
-            } else {
-              item.classList.remove("text-yellow-500", "dark:text-yellow-400", "bg-yellow-400/10")
-              item.classList.add("text-gray-600", "dark:text-gray-300")
-            }
-          })
-        }
+    const setMenu = (open: boolean) => {
+      toggle.setAttribute("aria-expanded", String(open))
+      menu.classList.toggle("hidden", !open)
+      menu.classList.toggle("flex", open)
+    }
+
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"))
+    header.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) setMenu(false)
+    })
+    header.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.key !== "Escape" || toggle.getAttribute("aria-expanded") !== "true") return
+      setMenu(false)
+      toggle.focus()
+    })
+    const controller = new AbortController()
+    document.addEventListener("click", (event) => {
+      if (!header.contains(event.target as Node)) setMenu(false)
+    }, { signal: controller.signal })
+
+    const links = header.querySelectorAll<HTMLElement>("[data-section-link]")
+    const sections = document.querySelectorAll<HTMLElement>("main section[data-section]")
+    const updateLocation = () => {
+      let active = "top"
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 120) active = section.id
+      }
+      links.forEach((link) => {
+        if (link.dataset.sectionLink === active) link.setAttribute("aria-current", "location")
+        else link.removeAttribute("aria-current")
       })
     }
 
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    })
-
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
-
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
-      }
-    }
+    updateLocation()
+    window.addEventListener("scroll", updateLocation, { passive: true, signal: controller.signal })
+    window.addEventListener("resize", updateLocation, { signal: controller.signal })
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true })
   })
 </script>
-
-<style>
-  :root {
-    --nav-bg-active: rgb(255 255 255 / 0.6);
-    --nav-border-active: rgb(229 231 235 / 0.2);
-    --nav-ring-active: rgb(255 255 255 / 0.1);
-  }
-
-  :global(.dark) {
-    --nav-bg-active: rgb(17 24 39 / 0.8);
-    --nav-border-active: rgb(255 255 255 / 0.05);
-    --nav-ring-active: rgb(255 255 255 / 0.05);
-  }
-
-  .header-nav {
-    animation: nav-appear 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
-    background-color: var(--nav-bg-active);
-  }
-
-  .nav-link.text-yellow-500 {
-    font-weight: 600;
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  @keyframes nav-appear {
-    0% {
-      background-color: transparent;
-      border-color: transparent;
-      box-shadow: none;
-    }
-    to {
-      background-color: var(--nav-bg-active);
-      border-color: var(--nav-border-active);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 0 0 1px var(--nav-ring-active);
-      backdrop-filter: blur(12px);
-    }
-  }
-</style>

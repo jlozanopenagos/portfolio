@@ -7,6 +7,7 @@ export type TranslationDictionary = {
   };
   nav: {
     home: string;
+    menu: string;
     experience: string;
     projects: string;
     about: string;
@@ -64,6 +65,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       description: "Hire Julian Lozano for testing and automation solutions.",
     },
     nav: {
+      menu: "Menu",
       home: "Home",
       experience: "Experience",
       projects: "Projects",
@@ -126,6 +128,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       description: "Contrata a Julian Lozano para soluciones de testing y automatización.",
     },
     nav: {
+      menu: "Menú",
       home: "Inicio",
       experience: "Experiencia",
       projects: "Proyectos",
@@ -188,6 +191,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       description: "Engagez Julian Lozano pour des solutions de test et d'automatisation.",
     },
     nav: {
+      menu: "Menu",
       home: "Accueil",
       experience: "Expérience",
       projects: "Projets",

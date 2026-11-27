@@ -15,8 +15,8 @@ const THEMES = [
 
 <div class="relative ml-1 mr-1">
   <button
-    id="theme-toggle-btn"
-    class="appearance-none border-none flex hover:scale-125 transition"
+    id="theme-toggle-btn" type="button" aria-expanded="false" aria-controls="themes-menu"
+    class="appearance-none border-none flex size-11 items-center justify-center rounded-full hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-amber-700 dark:hover:bg-gray-800 dark:focus-visible:outline-amber-300"
   >
     <span class="sr-only">{t.theme.chooseTheme}</span>
     <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
@@ -31,14 +31,12 @@ const THEMES = [
   </button>
   <div
     id="themes-menu"
-    class="fixed hidden scale-80 text-sm p-1 min-w-32 rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md z-50"
+    class="fixed hidden text-sm p-1 min-w-32 rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md z-50"
   >
     <ul>
       {
         THEMES.map((theme) => (
-          <li data-theme={theme.key} class="themes-menu-option px-2 py-1.5 cursor-default hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 rounded-sm">
-            {theme.label}
-          </li>
+          <li><button type="button" data-theme={theme.key} class="themes-menu-option min-h-10 w-full rounded-sm px-2 text-start hover:bg-neutral-400/40 dark:hover:bg-gray-500/50">{theme.label}</button></li>
         ))
       }
     </ul>
@@ -147,15 +145,23 @@ const THEMES = [
       return
     }
 
-    document.addEventListener("click", () => themesMenu.classList.remove("open"), { signal })
+    const setOpen = (open: boolean) => {
+      themesMenu.classList.toggle("open", open)
+      themeToggleButton.setAttribute("aria-expanded", String(open))
+      if (open) positionThemesMenu(themesMenu, themeToggleButton)
+    }
+
+    document.addEventListener("click", () => setOpen(false), { signal })
+    themesMenu.parentElement?.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !themesMenu.classList.contains("open")) return
+      event.preventDefault()
+      setOpen(false)
+      themeToggleButton.focus()
+    }, { signal })
 
     themeToggleButton.addEventListener("click", (e) => {
       e.stopPropagation()
-      const isClosed = !themesMenu.classList.contains("open")
-      themesMenu.classList.toggle("open", isClosed)
-      if (isClosed) {
-        positionThemesMenu(themesMenu, themeToggleButton)
-      }
+      setOpen(!themesMenu.classList.contains("open"))
     }, { signal })
 
     window.addEventListener("resize", () => {
@@ -164,7 +170,7 @@ const THEMES = [
       }
     }, { signal })
 
-    document.querySelectorAll<HTMLLIElement>(".themes-menu-option").forEach((element) => {
+    document.querySelectorAll<HTMLButtonElement>(".themes-menu-option").forEach((element) => {
       element.addEventListener("click", (e) => {
         const target = e.target as HTMLElement
         const theme = target.dataset.theme as ThemePreference
@@ -173,6 +179,8 @@ const THEMES = [
         }
         localStorage.setItem(THEME_STORAGE_KEY, theme)
         updateTheme()
+        setOpen(false)
+        themeToggleButton.focus()
       }, { signal })
     })
   }

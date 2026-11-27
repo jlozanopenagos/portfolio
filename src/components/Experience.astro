@@ -16,7 +16,7 @@ const experienceByLocale = {
 const experience = experienceByLocale[locale];
 ---
 
-<ol class="relative mt-16" aria-label={t.experience.listAriaLabel}>
+<ol class="relative mt-8 md:mt-10" aria-label={t.experience.listAriaLabel}>
   {
     experience.map((exp, i) => (
       <li class="anim-fade-in" style={`animation-delay: ${i * 150}ms`}>
