@@ -43,7 +43,7 @@ const t = useTranslations(Astro.url.pathname);
   </h1>
 
   <p
-    class="anim-fade-in anim-delay-2 mt-3 max-w-xl text-lg leading-relaxed md:mt-4 text-gray-800 dark:[&>strong]:text-amber-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
+    class="anim-fade-in anim-delay-2 mt-3 max-w-xl text-lg leading-relaxed md:mt-4 md:min-h-[4lh] text-gray-800 dark:[&>strong]:text-amber-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
   >
     <strong>{t.hero.role}</strong> {t.hero.introPrefix} 🇨🇴 - {t.hero.introMiddle} <strong>{t.hero.introFocus}</strong> {t.hero.introSuffix}
   </p>
