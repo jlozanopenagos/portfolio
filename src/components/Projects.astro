@@ -1,6 +1,13 @@
 ---
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
+import AstroIcon from "./icons/AstroLogo.astro";
+import Tailwind from "./icons/Tailwind.astro";
+import CSS from "./icons/CSS.astro";
+import HTML5 from "./icons/HTML5.astro";
+import JavaScript from "./icons/JavaScript.astro";
+import TypeScript from "./icons/TypeScript.astro";
+import Python from "./icons/Python.astro";
 import GitHub from "./icons/GitHub.astro"
 import ExternalLink from "./icons/ExternalLink.astro"
 import LinkButton from "./LinkButton.astro"
@@ -18,21 +25,21 @@ const projectsByLocale = {
 };
 const projectsData = projectsByLocale[locale];
 
-const TAGS: Record<string, string> = {
-  ASTRO: "Astro",
-  TAILWIND: "Tailwind CSS",
-  CSS: "CSS",
-  HTML: "HTML5",
-  JAVASCRIPT: "JavaScript",
-  TYPESCRIPT: "TypeScript",
-  PYTHON: "Python",
-  JAVA: "Java",
-  SPRING: "Spring Boot",
-  MYSQL: "MySQL",
-  SELENIUM: "Selenium",
-  POSTMAN: "Postman",
-  COMFYUI: "ComfyUI",
-  FFMPEG: "FFmpeg",
+const TAGS: Record<string, { name: string; color: string; icon?: typeof AstroIcon }> = {
+  ASTRO: { name: "Astro", color: "bg-[#FAA275] text-gray-950", icon: AstroIcon },
+  TAILWIND: { name: "Tailwind CSS", color: "bg-[#003159] text-white", icon: Tailwind },
+  CSS: { name: "CSS", color: "bg-[#306A67] text-white", icon: CSS },
+  HTML: { name: "HTML5", color: "bg-[#334195] text-white", icon: HTML5 },
+  JAVASCRIPT: { name: "JavaScript", color: "bg-[#2F2F2F] text-white", icon: JavaScript },
+  TYPESCRIPT: { name: "TypeScript", color: "bg-[#1E3A8A] text-white", icon: TypeScript },
+  PYTHON: { name: "Python", color: "bg-[#885A5A] text-white", icon: Python },
+  JAVA: { name: "Java", color: "bg-red-800 text-white" },
+  SPRING: { name: "Spring Boot", color: "bg-green-800 text-white" },
+  MYSQL: { name: "MySQL", color: "bg-sky-900 text-white" },
+  SELENIUM: { name: "Selenium", color: "bg-emerald-900 text-white" },
+  POSTMAN: { name: "Postman", color: "bg-orange-800 text-white" },
+  COMFYUI: { name: "ComfyUI", color: "bg-violet-800 text-white" },
+  FFMPEG: { name: "FFmpeg", color: "bg-lime-900 text-white" },
 };
 
 const PROJECTS = projectsData.map((project) => ({
@@ -59,8 +66,13 @@ const PROJECTS = projectsData.map((project) => ({
             </div>
           )}
         </div>
-        <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-700 dark:text-gray-300">
-          {tags.map((tag) => <li>{tag}</li>)}
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {tags.map(({ name, color, icon: Icon }) => (
+            <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", color]}>
+              {Icon && <Icon class="size-4" aria-hidden="true" />}
+              {name}
+            </li>
+          ))}
         </ul>
         <footer class="mt-4 flex flex-wrap gap-3">
           {link && (
