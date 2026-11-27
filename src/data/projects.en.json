@@ -1,5 +1,29 @@
 [
   {
+    "title": "Local AI Short Videos",
+    "description": "Independent Python project for generating vertical educational videos. The repository includes the generation workflow and an automated test suite.",
+    "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
+    "image": "/projects/local-ai-short-videos.webp",
+    "tags": [
+      "PYTHON",
+      "COMFYUI",
+      "FFMPEG"
+    ]
+  },
+  {
+    "title": "TMV",
+    "description": "Commercial web platform built as a team. The repository documents the Spring Boot backend, MySQL database, and web and API tests.",
+    "github": "https://github.com/NightwingJP/TMV-Project",
+    "image": "/projects/tmv.webp",
+    "tags": [
+      "JAVA",
+      "SPRING",
+      "MYSQL",
+      "SELENIUM",
+      "POSTMAN"
+    ]
+  },
+  {
     "title": "Pocket Professor",
     "description": "Web simulator for comparing savings strategies and exploring financial scenarios. Built as a collaborative MinTIC bootcamp project.",
     "link": "https://jlozanopenagos.github.io/pocket-professor/frontend/index",
@@ -21,30 +45,6 @@
       "ASTRO",
       "TAILWIND",
       "TYPESCRIPT"
-    ]
-  },
-  {
-    "title": "TMV",
-    "description": "Commercial web platform built as a team. The repository documents the Spring Boot backend, MySQL database, and web and API tests.",
-    "github": "https://github.com/NightwingJP/TMV-Project",
-    "image": "/projects/tmv.webp",
-    "tags": [
-      "JAVA",
-      "SPRING",
-      "MYSQL",
-      "SELENIUM",
-      "POSTMAN"
-    ]
-  },
-  {
-    "title": "Local AI Short Videos",
-    "description": "Independent Python project for generating vertical educational videos. The repository includes the generation workflow and an automated test suite.",
-    "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
-    "image": "/projects/local-ai-short-videos.webp",
-    "tags": [
-      "PYTHON",
-      "COMFYUI",
-      "FFMPEG"
     ]
   }
 ]
