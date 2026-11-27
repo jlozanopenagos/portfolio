@@ -30,24 +30,24 @@ const t = ui[locale];
 
 <Layout title={t.meta.title} description={t.meta.description}>
   <main id="top" class="px-4">
-    <SectionContainer class="py-16 md:py-36">
+    <SectionContainer class="pt-24 pb-14 md:pt-32 md:pb-20">
       <Hero />
     </SectionContainer>
-    <div class="space-y-24">
-      <SectionContainer id="experience">
-        <TitleSection>
-          <Briefcase class="size-8" />
-          {t.sections.experience}
-        </TitleSection>
-        <Experience />
-      </SectionContainer>
-
+    <div class="space-y-16 md:space-y-24">
       <SectionContainer id="projects">
         <TitleSection>
           <CodeDots class="size-7" />
           {t.sections.projects}
         </TitleSection>
         <Projects />
+      </SectionContainer>
+
+      <SectionContainer id="experience">
+        <TitleSection>
+          <Briefcase class="size-8" />
+          {t.sections.experience}
+        </TitleSection>
+        <Experience />
       </SectionContainer>
 
       <SectionContainer id="about-me">

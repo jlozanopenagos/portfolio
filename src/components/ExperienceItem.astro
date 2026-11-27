@@ -17,10 +17,10 @@ const t = useTranslations(Astro.url.pathname);
 ---
 
 <div
-  class="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
+  class="relative ml-9 gap-y-2 pb-8 last:pb-6 md:ml-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
 >
-  <div class="relative pb-12 md:col-span-2">
-    <div class="sticky top-0">
+  <div class="relative md:col-span-2">
+    <div class="relative">
       <!-- Title row with dot: flex ensures perfect vertical centering -->
       <div class="flex items-center">
         <span
@@ -34,13 +34,13 @@ const t = useTranslations(Astro.url.pathname);
             class={`relative inline-flex size-[10px] rounded-full bg-yellow-400 ${current ? "shadow-[0_0_8px_2px_rgba(251,191,36,0.45)]" : ""}`}
           ></span>
         </span>
-        <h3 class="text-xl font-bold text-yellow-400">{title}</h3>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-yellow-200">{title}</h3>
       </div>
-      <h4 class="font-semibold text-xl text-gray-600 dark:text-white">{company}</h4>
+      <h4 class="font-semibold text-base text-gray-600 dark:text-white">{company}</h4>
       <time class="p-0 m-0 text-sm text-gray-600/80 dark:text-white/80">{date}</time>
     </div>
   </div>
-  <div class="relative flex flex-col gap-2 pb-4 text-gray-600 dark:text-gray-300 md:col-span-3">
+  <div class="relative flex flex-col gap-2 text-gray-600 dark:text-gray-300 md:col-span-3">
     {description}
     {
       link && (
