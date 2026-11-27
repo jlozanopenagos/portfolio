@@ -1,13 +1,25 @@
 [
   {
     "title": "Local AI short videos",
-    "description": "Projet indépendant en Python pour générer des vidéos éducatives verticales. Le dépôt contient le flux de génération et une suite de tests automatisés.",
+    "description": "Pipeline Python qui génère et assemble des vidéos verticales pour Titoslingoverse. Il récupère les révisions des scripts dans Google Sheets et inclut des tests automatisés.",
     "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
     "image": "/projects/local-ai-short-videos.webp",
     "tags": [
       "PYTHON",
       "COMFYUI",
       "FFMPEG"
+    ]
+  },
+  {
+    "title": "GoogleSheet UI auditor",
+    "description": "Application web pour réviser les scripts, préparer les titres et descriptions YouTube, suivre leur état et planifier les publications. Elle fonctionne avec Google Apps Script.",
+    "github": "https://github.com/jlozanopenagos/GoogleSheet_UI_auditor",
+    "image": "/projects/google-sheet-ui-auditor.webp",
+    "tags": [
+      "JAVASCRIPT",
+      "APPS_SCRIPT",
+      "GOOGLE_SHEETS",
+      "GEMINI"
     ]
   },
   {
