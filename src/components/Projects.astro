@@ -59,8 +59,8 @@ const PROJECTS = projectsData.map((project) => ({
 <div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-0">
   {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels }) => (
     <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 md:row-span-5 md:grid md:grid-rows-subgrid md:items-start dark:border-gray-700">
-      <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{title}</h3>
-      <p class="mt-2 line-clamp-4 h-24 leading-6 wrap-anywhere text-gray-700 dark:text-gray-300">{description}</p>
+      <h3 class="text-xl font-bold leading-tight text-gray-900 md:text-[1.375rem] dark:text-gray-100">{title}</h3>
+      <p class="mt-2 line-clamp-4 text-base leading-6 md:h-24 wrap-anywhere text-gray-700 dark:text-gray-300">{description}</p>
 
       <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
         {image ? (
@@ -73,13 +73,13 @@ const PROJECTS = projectsData.map((project) => ({
       </div>
       <ul class="mt-4 flex flex-wrap gap-2">
         {tags.map(({ name, color, icon: Icon }) => (
-          <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", color]}>
+          <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8125rem] font-medium", color]}>
             {Icon && <Icon class="size-4" aria-hidden="true" />}
             {name}
           </li>
         ))}
       </ul>
-      <footer class="mt-4 flex flex-wrap gap-3 md:pb-12">
+      <footer class="mt-4 flex flex-wrap gap-2.5 md:pb-12">
         {link && (
           <LinkButton href={link} primary={Boolean(github)}>
             <ExternalLink class="size-4" aria-hidden="true" />
