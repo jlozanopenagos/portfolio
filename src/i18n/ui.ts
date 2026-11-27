@@ -7,6 +7,7 @@ export type TranslationDictionary = {
   };
   nav: {
     home: string;
+    menu: string;
     experience: string;
     projects: string;
     about: string;
@@ -66,6 +67,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     },
     nav: {
       home: "home",
+      menu: "menu",
       experience: "background",
       projects: "projects",
       about: "about me",
@@ -129,6 +131,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     },
     nav: {
       home: "inicio",
+      menu: "menú",
       experience: "trayectoria",
       projects: "proyectos",
       about: "sobre mí",
@@ -192,6 +195,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     },
     nav: {
       home: "accueil",
+      menu: "menu",
       experience: "parcours",
       projects: "projets",
       about: "à propos",
