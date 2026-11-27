@@ -1,5 +1,12 @@
 [
   {
+    "date": "Septiembre – diciembre de 2026 (fin previsto)",
+    "title": "Bootcamp de desarrollo full stack con Java",
+    "company": "Generation Colombia",
+    "description": "Formación intensiva de 13 semanas en desarrollo web con JavaScript, Java, Spring Boot y bases de datos relacionales.",
+    "link": "https://colombia.generation.org/desarrolladora-junior-full-stack-java/"
+  },
+  {
     "date": "Febrero 2026 - Abril 2026",
     "title": "Bootcamp en testing de videojuegos",
     "company": "Globant",
