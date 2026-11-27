@@ -17,7 +17,7 @@ const t = useTranslations(Astro.url.pathname);
 ---
 
 <div
-  class="relative ml-9 gap-y-2 pb-8 last:pb-6 md:ml-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
+  class="relative ml-9 gap-y-2 pb-8 last:pb-6 md:ml-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l before:border-gray-300 dark:before:border-gray-700 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
 >
   <div class="relative md:col-span-2">
     <div class="relative">
@@ -28,10 +28,10 @@ const t = useTranslations(Astro.url.pathname);
           aria-hidden="true"
         >
           {current && (
-            <span class="animate-ping motion-reduce:animate-none absolute inline-flex size-full rounded-full bg-yellow-400/40"></span>
+            <span class="animate-ping motion-reduce:animate-none absolute inline-flex size-full rounded-full bg-amber-400/35"></span>
           )}
           <span
-            class={`relative inline-flex size-[10px] rounded-full bg-yellow-400 ${current ? "shadow-[0_0_8px_2px_rgba(251,191,36,0.45)]" : ""}`}
+            class={`relative inline-flex size-[10px] rounded-full bg-amber-600 dark:bg-amber-300 ${current ? "shadow-[0_0_8px_2px_rgba(251,191,36,0.45)]" : ""}`}
           ></span>
         </span>
         <h3 class="text-lg font-semibold leading-tight text-gray-900 dark:text-gray-100">{title}</h3>

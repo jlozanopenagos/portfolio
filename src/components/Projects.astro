@@ -49,6 +49,7 @@ const TAGS: Record<string, { name: string; color: string; icon?: typeof AstroIco
 
 const PROJECTS = projectsData.map((project) => ({
   ...project,
+  containImage: ["/projects/titos-lingoverse.webp", "/projects/portfolio.webp"].includes(project.image),
   showChannels: "channels" in project && project.channels,
   id: project.image === "/projects/pocket_professor.webp" ? "pocket-professor" : undefined,
   image: existsSync(resolve("public", "." + project.image)) ? withBase(project.image) : undefined,
@@ -57,14 +58,14 @@ const PROJECTS = projectsData.map((project) => ({
 ---
 
 <div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-0">
-  {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels }) => (
+  {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels, containImage }) => (
     <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 md:row-span-5 md:grid md:grid-rows-subgrid md:items-start dark:border-gray-700">
       <h3 class="text-xl font-bold leading-tight text-gray-900 md:text-[1.375rem] dark:text-gray-100">{title}</h3>
       <p class="mt-2 line-clamp-4 text-base leading-6 md:h-24 wrap-anywhere text-gray-700 dark:text-gray-300">{description}</p>
 
-      <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
+      <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-950">
         {image ? (
-          <img alt="" class="block size-full object-cover object-top" loading="lazy" src={image} />
+          <img alt="" class:list={["block size-full", containImage ? "object-contain" : "object-cover object-top"]} loading="lazy" src={image} />
         ) : (
           <div class="grid h-full place-items-center px-4 text-center text-sm font-medium text-gray-600 dark:text-gray-300">
             {t.projects.imagePending}

@@ -16,12 +16,12 @@ const t = useTranslations(Astro.url.pathname);
     <!-- Avatar with ambient glow -->
     <div class="relative shrink-0">
       <div
-        class="absolute inset-0 rounded-full bg-yellow-400/30 dark:bg-yellow-400/20 blur-xl scale-125"
+        class="absolute inset-0 rounded-full scale-110 bg-amber-400/20 blur-xl dark:bg-amber-400/12"
         aria-hidden="true"
       >
       </div>
       <img
-        class="relative rounded-full shadow-2xl size-30 ring-2 ring-yellow-400/60 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
+        class="relative rounded-full size-24 shadow-lg ring-1 ring-amber-600/50 dark:ring-amber-300/50 md:size-28 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
         src={withBase("/personal_image.webp")}
         alt={t.hero.imageAlt}
       />
@@ -43,7 +43,7 @@ const t = useTranslations(Astro.url.pathname);
   </h1>
 
   <p
-    class="anim-fade-in anim-delay-2 mt-3 max-w-xl text-lg leading-relaxed md:mt-4 text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
+    class="anim-fade-in anim-delay-2 mt-3 max-w-xl text-lg leading-relaxed md:mt-4 text-gray-800 dark:[&>strong]:text-amber-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
   >
     <strong>{t.hero.role}</strong> {t.hero.introPrefix} 🇨🇴 - {t.hero.introMiddle} <strong>{t.hero.introFocus}</strong> {t.hero.introSuffix}
   </p>
