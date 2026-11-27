@@ -115,46 +115,38 @@ const navItems = [
     }
   });
 
+  let sectionListeners: AbortController | undefined;
+
   document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header [data-section-link]")
+    sectionListeners?.abort();
+    sectionListeners = new AbortController();
+    const { signal } = sectionListeners;
+    const header = document.querySelector("header");
+    const links = header?.querySelectorAll<HTMLElement>("[data-section-link]");
+    const sections = document.querySelectorAll<HTMLElement>("main section[id][data-section]");
+    if (!header || !links?.length) return;
 
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("data-section-link") == entry.target.id) {
-              item.classList.add("text-amber-800", "dark:text-amber-300", "bg-amber-500/15")
-              item.classList.remove("text-gray-600", "dark:text-gray-300")
-            } else {
-              item.classList.remove("text-amber-800", "dark:text-amber-300", "bg-amber-500/15")
-              item.classList.add("text-gray-600", "dark:text-gray-300")
-            }
-          })
-        }
-      })
-    }
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "-20% 0px -55% 0px",
-      threshold: 0,
-    })
-
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
-
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
+    const updateLocation = () => {
+      const line = header.getBoundingClientRect().bottom + 24;
+      let active = "home";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) active = section.id;
       }
-    }
-  })
+
+      for (const link of links) {
+        if (link.dataset.sectionLink === active) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+    };
+
+    updateLocation();
+    window.addEventListener("scroll", updateLocation, { passive: true, signal });
+    window.addEventListener("resize", updateLocation, { signal });
+    document.addEventListener("astro:before-swap", () => sectionListeners?.abort(), { once: true, signal });
+  });
 </script>
 
 <style>
@@ -183,8 +175,14 @@ const navItems = [
     display: none;
   }
 
-  .nav-link.text-amber-800 {
+  .nav-link[aria-current="location"] {
+    color: var(--color-amber-800);
+    background-color: color-mix(in oklab, var(--color-amber-500) 15%, transparent);
     font-weight: 600;
+  }
+
+  :global(.dark) .nav-link[aria-current="location"] {
+    color: var(--color-amber-300);
   }
 
   @keyframes nav-appear {
