@@ -2,3 +2,19 @@
 
 /* Tailwind v4: enable class-based dark mode so `.dark` on <html> activates dark: utilities */
 @custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-violet-700);
+    outline-offset: 3px;
+  }
+
+  .dark :where(a, button):focus-visible {
+    outline-color: var(--color-violet-300);
+  }
+
+  ::selection {
+    background: var(--color-violet-200);
+    color: var(--color-violet-950);
+  }
+}

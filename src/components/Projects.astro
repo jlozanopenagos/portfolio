@@ -81,7 +81,7 @@ const PROJECTS = projectsData.map((project) => ({
       </ul>
       <footer class="mt-4 flex flex-wrap gap-3 md:pb-12">
         {link && (
-          <LinkButton href={link}>
+          <LinkButton href={link} primary={Boolean(github)}>
             <ExternalLink class="size-4" aria-hidden="true" />
             {t.projects.preview}
           </LinkButton>
