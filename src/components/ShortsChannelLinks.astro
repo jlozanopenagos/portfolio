@@ -1,0 +1,21 @@
+---
+import ExternalLink from "./icons/ExternalLink.astro";
+import LinkButton from "./LinkButton.astro";
+import { getLocaleFromPath } from "@/i18n/utils";
+
+const locale = getLocaleFromPath(Astro.url.pathname);
+const languages = new Intl.DisplayNames(locale, { type: "language" });
+const channels = [
+  { language: "it", url: "https://www.youtube.com/@titoslingoverseitalian" },
+  { language: "es", url: "https://www.youtube.com/@titoslingoverseSpanish" },
+  { language: "fr", url: "https://www.youtube.com/@titoslingoversefrancais" },
+  { language: "en", url: "https://www.youtube.com/@titoslingoverseenglish" },
+];
+---
+
+{channels.map(({ language, url }) => (
+  <LinkButton href={url}>
+    {languages.of(language)}
+    <ExternalLink class="size-4" aria-hidden="true" />
+  </LinkButton>
+))}

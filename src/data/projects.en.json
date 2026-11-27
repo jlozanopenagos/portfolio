@@ -23,6 +23,15 @@
     ]
   },
   {
+    "title": "Tito's Lingoverse",
+    "description": "YouTube channels for learning Italian, Spanish, French, and English. The video pipeline produces the shorts, and the auditor supports editorial review and release planning through their shared Google Sheets.",
+    "image": "/projects/titos-lingoverse.webp",
+    "tags": [
+      "YOUTUBE_SHORTS"
+    ],
+    "channels": true
+  },
+  {
     "title": "TMV",
     "description": "Commercial web platform built as a team. The repository documents the Spring Boot backend, MySQL database, and web and API tests.",
     "github": "https://github.com/NightwingJP/TMV-Project",
@@ -33,6 +42,15 @@
       "MYSQL",
       "SELENIUM",
       "POSTMAN"
+    ]
+  },
+  {
+    "title": "Taskora",
+    "description": "Software project with a Java backend.",
+    "github": "https://github.com/jlozanopenagos/Taskora",
+    "image": "/projects/taskora.webp",
+    "tags": [
+      "JAVA"
     ]
   },
   {

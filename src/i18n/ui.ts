@@ -44,7 +44,6 @@ export type TranslationDictionary = {
     code: string;
     preview: string;
     imagePending: string;
-    shortsWorkflow: string;
   };
   footer: {
     basedOn: string;
@@ -110,7 +109,6 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Code",
       preview: "Preview",
       imagePending: "Screenshot pending",
-      shortsWorkflow: "The pipeline shares 16 Google Sheets with the auditor. Watch the shorts on YouTube:",
     },
     footer: {
       basedOn: "Based on a template by",
@@ -174,7 +172,6 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Código",
       preview: "Demo",
       imagePending: "Captura pendiente",
-      shortsWorkflow: "El pipeline comparte 16 hojas de Google con el auditor. Shorts en YouTube:",
     },
     footer: {
       basedOn: "Basado en una plantilla de",
@@ -238,7 +235,6 @@ export const ui: Record<Locale, TranslationDictionary> = {
       code: "Code",
       preview: "Aperçu",
       imagePending: "Capture à venir",
-      shortsWorkflow: "Le pipeline partage 16 feuilles Google Sheets avec l’auditeur. Shorts sur YouTube :",
     },
     footer: {
       basedOn: "Basé sur un modèle de",

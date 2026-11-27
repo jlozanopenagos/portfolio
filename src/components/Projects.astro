@@ -11,7 +11,7 @@ import Python from "./icons/Python.astro";
 import GitHub from "./icons/GitHub.astro"
 import ExternalLink from "./icons/ExternalLink.astro"
 import LinkButton from "./LinkButton.astro";
-import Titoslingoverse from "./Titoslingoverse.astro";
+import ShortsChannelLinks from "./ShortsChannelLinks.astro";
 import projectsEn from "@/data/projects.en.json";
 import projectsEs from "@/data/projects.es.json";
 import projectsFr from "@/data/projects.fr.json";
@@ -43,12 +43,13 @@ const TAGS: Record<string, { name: string; color: string; icon?: typeof AstroIco
   APPS_SCRIPT: { name: "Google Apps Script", color: "bg-blue-900 text-white" },
   GOOGLE_SHEETS: { name: "Google Sheets", color: "bg-green-800 text-white" },
   GEMINI: { name: "Gemini", color: "bg-indigo-800 text-white" },
+  YOUTUBE_SHORTS: { name: "YouTube Shorts", color: "bg-red-800 text-white" },
   FFMPEG: { name: "FFmpeg", color: "bg-lime-900 text-white" },
 };
 
 const PROJECTS = projectsData.map((project) => ({
   ...project,
-  showChannels: project.image === "/projects/local-ai-short-videos.webp",
+  showChannels: "channels" in project && project.channels,
   id: project.image === "/projects/pocket_professor.webp" ? "pocket-professor" : undefined,
   image: existsSync(resolve("public", "." + project.image)) ? withBase(project.image) : undefined,
   tags: project.tags.map((key) => TAGS[key]),
@@ -92,9 +93,9 @@ const PROJECTS = projectsData.map((project) => ({
               {t.projects.code}
             </LinkButton>
           )}
+          {showChannels && <ShortsChannelLinks />}
         </footer>
       </div>
-      {showChannels && <Titoslingoverse />}
     </article>
   ))}
 </div>
