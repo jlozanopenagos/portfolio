@@ -43,6 +43,7 @@ export type TranslationDictionary = {
   projects: {
     code: string;
     preview: string;
+    imagePending: string;
   };
   footer: {
     basedOn: string;
@@ -107,6 +108,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Code",
       preview: "Preview",
+      imagePending: "Screenshot pending",
     },
     footer: {
       basedOn: "Based on a template by",
@@ -169,6 +171,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Código",
       preview: "Demo",
+      imagePending: "Captura pendiente",
     },
     footer: {
       basedOn: "Basado en una plantilla de",
@@ -231,6 +234,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Code",
       preview: "Aperçu",
+      imagePending: "Capture à venir",
     },
     footer: {
       basedOn: "Basé sur un modèle de",

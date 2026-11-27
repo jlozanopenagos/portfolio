@@ -1,4 +1,6 @@
 ---
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import GitHub from "./icons/GitHub.astro"
 import ExternalLink from "./icons/ExternalLink.astro"
 import LinkButton from "./LinkButton.astro"
@@ -24,11 +26,18 @@ const TAGS: Record<string, string> = {
   JAVASCRIPT: "JavaScript",
   TYPESCRIPT: "TypeScript",
   PYTHON: "Python",
+  JAVA: "Java",
+  SPRING: "Spring Boot",
+  MYSQL: "MySQL",
+  SELENIUM: "Selenium",
+  POSTMAN: "Postman",
+  COMFYUI: "ComfyUI",
+  FFMPEG: "FFmpeg",
 };
 
 const PROJECTS = projectsData.map((project) => ({
   ...project,
-  image: project.image.startsWith("/") ? withBase(project.image) : project.image,
+  image: existsSync(resolve("public", "." + project.image)) ? withBase(project.image) : undefined,
   tags: project.tags.map((key) => TAGS[key]),
 }))
 ---
@@ -41,7 +50,13 @@ const PROJECTS = projectsData.map((project) => ({
 
       <div class="mt-5 md:mt-auto md:pt-5">
         <div class="aspect-video overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
-          <img alt="" class="block size-full object-cover object-top" loading="lazy" src={image} />
+          {image ? (
+            <img alt="" class="block size-full object-cover object-top" loading="lazy" src={image} />
+          ) : (
+            <div class="grid h-full place-items-center px-4 text-center text-sm font-medium text-gray-600 dark:text-gray-300">
+              {t.projects.imagePending}
+            </div>
+          )}
         </div>
         <ul class="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-gray-700 dark:text-gray-300">
           {tags.map((tag) => <li>{tag}</li>)}

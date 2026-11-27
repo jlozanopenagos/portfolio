@@ -22,5 +22,29 @@
       "TYPESCRIPT"
     ],
     "github": "https://github.com/jlozanopenagos/portfolio/tree/main/src/i18n"
+  },
+  {
+    "title": "TMV",
+    "description": "Plateforme web commerciale développée en équipe. Le dépôt documente le backend Spring Boot, la base MySQL et les tests web et API.",
+    "github": "https://github.com/NightwingJP/TMV-Project",
+    "image": "/projects/tmv.webp",
+    "tags": [
+      "JAVA",
+      "SPRING",
+      "MYSQL",
+      "SELENIUM",
+      "POSTMAN"
+    ]
+  },
+  {
+    "title": "Local AI Short Videos",
+    "description": "Projet indépendant en Python pour générer des vidéos éducatives verticales. Le dépôt contient le flux de génération et une suite de tests automatisés.",
+    "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
+    "image": "/projects/local-ai-short-videos.webp",
+    "tags": [
+      "PYTHON",
+      "COMFYUI",
+      "FFMPEG"
+    ]
   }
 ]
