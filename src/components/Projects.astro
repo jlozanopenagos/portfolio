@@ -60,7 +60,10 @@ const PROJECTS = projectsData.map((project) => ({
   {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels }) => (
     <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 dark:border-gray-700">
       <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{title}</h3>
-      <p class="mt-2 text-pretty text-gray-700 dark:text-gray-300">{description}</p>
+      <p
+        tabindex="0"
+        class="mt-2 h-24 shrink-0 overflow-y-auto rounded-sm pr-2 leading-6 wrap-anywhere text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 md:h-18 dark:text-gray-300 dark:focus-visible:outline-violet-300"
+      >{description}</p>
 
       <div class="mt-5 md:mt-auto md:pt-5">
         <div class="aspect-video overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
