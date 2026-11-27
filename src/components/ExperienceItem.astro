@@ -8,11 +8,12 @@ interface Props {
   company: string
   description: string
   link?: string
+  project?: string
   date: string
   current?: boolean
 }
 
-const { title, company, description, link, date, current = false } = Astro.props
+const { title, company, description, link, project, date, current = false } = Astro.props
 const t = useTranslations(Astro.url.pathname);
 ---
 
@@ -42,6 +43,7 @@ const t = useTranslations(Astro.url.pathname);
   </div>
   <div class="relative flex flex-col gap-2 text-gray-600 dark:text-gray-300 md:col-span-3">
     {description}
+    {project && <LinkInline href="#pocket-professor">{project}</LinkInline>}
     {
       link && (
         <LinkInline href={link}>
