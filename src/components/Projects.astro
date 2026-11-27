@@ -56,49 +56,44 @@ const PROJECTS = projectsData.map((project) => ({
 }))
 ---
 
-<div class="grid gap-x-10 gap-y-12 md:grid-cols-2">
+<div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-0">
   {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels }) => (
-    <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 dark:border-gray-700">
+    <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 md:row-span-5 md:grid md:grid-rows-subgrid md:items-start dark:border-gray-700">
       <h3 class="text-2xl font-bold text-gray-900 dark:text-gray-100">{title}</h3>
-      <p
-        tabindex="0"
-        class="mt-2 h-24 shrink-0 overflow-y-auto rounded-sm pr-2 leading-6 wrap-anywhere text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 md:h-18 dark:text-gray-300 dark:focus-visible:outline-violet-300"
-      >{description}</p>
+      <p class="mt-2 line-clamp-4 h-24 leading-6 wrap-anywhere text-gray-700 dark:text-gray-300">{description}</p>
 
-      <div class="mt-5 md:mt-auto md:pt-5">
-        <div class="aspect-video overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
-          {image ? (
-            <img alt="" class="block size-full object-cover object-top" loading="lazy" src={image} />
-          ) : (
-            <div class="grid h-full place-items-center px-4 text-center text-sm font-medium text-gray-600 dark:text-gray-300">
-              {t.projects.imagePending}
-            </div>
-          )}
-        </div>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {tags.map(({ name, color, icon: Icon }) => (
-            <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", color]}>
-              {Icon && <Icon class="size-4" aria-hidden="true" />}
-              {name}
-            </li>
-          ))}
-        </ul>
-        <footer class="mt-4 flex flex-wrap gap-3">
-          {link && (
-            <LinkButton href={link}>
-              <ExternalLink class="size-4" aria-hidden="true" />
-              {t.projects.preview}
-            </LinkButton>
-          )}
-          {github && (
-            <LinkButton href={github}>
-              <GitHub class="size-5" aria-hidden="true" />
-              {t.projects.code}
-            </LinkButton>
-          )}
-          {showChannels && <ShortsChannelLinks />}
-        </footer>
+      <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-900">
+        {image ? (
+          <img alt="" class="block size-full object-cover object-top" loading="lazy" src={image} />
+        ) : (
+          <div class="grid h-full place-items-center px-4 text-center text-sm font-medium text-gray-600 dark:text-gray-300">
+            {t.projects.imagePending}
+          </div>
+        )}
       </div>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {tags.map(({ name, color, icon: Icon }) => (
+          <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium", color]}>
+            {Icon && <Icon class="size-4" aria-hidden="true" />}
+            {name}
+          </li>
+        ))}
+      </ul>
+      <footer class="mt-4 flex flex-wrap gap-3 md:pb-12">
+        {link && (
+          <LinkButton href={link}>
+            <ExternalLink class="size-4" aria-hidden="true" />
+            {t.projects.preview}
+          </LinkButton>
+        )}
+        {github && (
+          <LinkButton href={github}>
+            <GitHub class="size-5" aria-hidden="true" />
+            {t.projects.code}
+          </LinkButton>
+        )}
+        {showChannels && <ShortsChannelLinks />}
+      </footer>
     </article>
   ))}
 </div>

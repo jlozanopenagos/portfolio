@@ -1,7 +1,7 @@
 [
   {
     "title": "Local AI short videos",
-    "description": "Python pipeline that generates and assembles vertical videos for Tito's Lingoverse. It reads script revisions from Google Sheets and includes automated tests.",
+    "description": "Python pipeline for educational shorts. It reads script edits from Google Sheets and includes automated tests.",
     "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
     "image": "/projects/local-ai-short-videos.webp",
     "tags": [
@@ -12,7 +12,7 @@
   },
   {
     "title": "GoogleSheet UI auditor",
-    "description": "Web app for reviewing scripts, preparing YouTube titles and descriptions, tracking readiness, and planning releases. It runs on Google Apps Script.",
+    "description": "Google Apps Script app for reviewing scripts, preparing titles and descriptions, and planning releases.",
     "github": "https://github.com/jlozanopenagos/GoogleSheet_UI_auditor",
     "image": "/projects/google-sheet-ui-auditor.webp",
     "tags": [
@@ -24,7 +24,7 @@
   },
   {
     "title": "Tito's Lingoverse",
-    "description": "YouTube channels for learning Italian, Spanish, French, and English. The video pipeline produces the shorts, and the auditor supports editorial review and release planning through their shared Google Sheets.",
+    "description": "Four channels for language learning. The pipeline produces the shorts and the auditor helps prepare them for release.",
     "image": "/projects/titos-lingoverse.webp",
     "tags": [
       "YOUTUBE_SHORTS"
