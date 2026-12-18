@@ -1,8 +1,21 @@
 [
   {
+    "title": "PWA Tito's Lingoverse",
+    "summary": "An installable language-learning app with games, conversations, and expressions across six regional varieties.",
+    "description": "An installable app for practicing languages with Tito through expressions, games, conversations, and fun facts. The content covers six regional varieties.",
+    "image": "/projects/pwa-titos-lingoverse.webp",
+    "imageFit": "contain",
+    "tags": [
+      "PWA",
+      "TYPESCRIPT"
+    ]
+  },
+  {
     "title": "Local AI short videos",
-    "description": "Python pipeline for educational shorts. It reads script edits from Google Sheets and includes automated tests.",
+    "summary": "Turns reviewed scripts into short videos with voice recordings, illustrations, and captions.",
+    "description": "A studio that turns reviewed scripts into short language-learning videos. It produces voice recordings and illustrations in batches, then combines them with captions. Checks help keep the approved script intact as it goes from text to video.",
     "github": "https://github.com/jlozanopenagos/Local-AI-short-videos-generation",
+    "link": "https://jlozanopenagos.github.io/Local-AI-short-videos-generation/",
     "image": "/projects/local-ai-short-videos.webp",
     "tags": [
       "PYTHON",
@@ -12,8 +25,10 @@
   },
   {
     "title": "GoogleSheet UI auditor",
-    "description": "Google Apps Script app for reviewing scripts, preparing titles and descriptions, and planning releases.",
+    "summary": "Brings scripts, titles, and descriptions from 16 Google Sheets together and helps plan releases.",
+    "description": "A tool for preparing videos before they go live. It brings scripts from 16 Google Sheets together with their titles and descriptions, and lets editors adjust release dates in a calendar.",
     "github": "https://github.com/jlozanopenagos/GoogleSheet_UI_auditor",
+    "link": "https://jlozanopenagos.github.io/GoogleSheet_UI_auditor/",
     "image": "/projects/google-sheet-ui-auditor.webp",
     "tags": [
       "JAVASCRIPT",
@@ -24,7 +39,8 @@
   },
   {
     "title": "Tito's Lingoverse",
-    "description": "Four channels for language learning. The pipeline produces the shorts and the auditor helps prepare them for release.",
+    "summary": "Four YouTube channels for practicing English, French, Italian, and Spanish through short videos.",
+    "description": "Four YouTube channels for practicing English, French, Italian, and Spanish. The short videos feature everyday expressions, games, conversations, and fun facts.",
     "image": "/projects/titos-lingoverse.webp",
     "tags": [
       "YOUTUBE_SHORTS"
@@ -33,7 +49,8 @@
   },
   {
     "title": "TMV",
-    "description": "Commercial web platform built as a team. The repository documents the Spring Boot backend, MySQL database, and web and API tests.",
+    "summary": "A team-built online store with tests for both the shopper’s journey and the system behind it.",
+    "description": "An online commerce site built as a team. Tests follow the site as a visitor would and separately check how the system responds to requests from the website.",
     "github": "https://github.com/NightwingJP/TMV-Project",
     "image": "/projects/tmv.webp",
     "tags": [
@@ -42,20 +59,13 @@
       "MYSQL",
       "SELENIUM",
       "POSTMAN"
-    ]
-  },
-  {
-    "title": "Taskora",
-    "description": "Software project with a Java backend.",
-    "github": "https://github.com/jlozanopenagos/Taskora",
-    "image": "/projects/taskora.webp",
-    "tags": [
-      "JAVA"
-    ]
+    ],
+    "link": "https://tmv.lozano-julian05.workers.dev/"
   },
   {
     "title": "Pocket Professor",
-    "description": "Web simulator for comparing savings strategies and exploring financial scenarios. Built as a collaborative MinTIC bootcamp project.",
+    "summary": "Estimates how much to save each month and when you might reach goals like an emergency fund.",
+    "description": "A simulator for questions like how much to save each month or when a savings goal might be reached. It brings together four scenarios, from emergency funds to compound interest, and shows the results in one dashboard.",
     "link": "https://jlozanopenagos.github.io/pocket-professor/frontend/index",
     "github": "https://github.com/jlozanopenagos/pocket-professor",
     "image": "/projects/pocket_professor.webp",
@@ -68,13 +78,15 @@
   },
   {
     "title": "Personal portfolio",
-    "description": "Personal site in English, Spanish and French. Each language has its own route and shares the same components.",
+    "summary": "A portfolio in three languages with project screenshots, demos, and source code links.",
+    "description": "A portfolio in Spanish, English, and French. Each project card brings together its description, screenshots, and links to demos and source code where available.",
     "github": "https://github.com/jlozanopenagos/portfolio/tree/main/src/i18n",
     "image": "/projects/portfolio.webp",
     "tags": [
       "ASTRO",
       "TAILWIND",
       "TYPESCRIPT"
-    ]
+    ],
+    "id": "portfolio"
   }
 ]

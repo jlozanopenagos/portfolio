@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
 
+import sitemap from '@astrojs/sitemap';
 import robotsTxt from "astro-robots-txt"
 
 // https://astro.build/config
@@ -16,7 +17,20 @@ export default defineConfig({
       prefixDefaultLocale: true,
     },
   },
-  integrations: [robotsTxt()],
+  integrations: [
+    sitemap({
+      filter: (page) => page !== 'https://jlozanopenagos.github.io/portfolio/',
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en',
+          es: 'es',
+          fr: 'fr',
+        },
+      },
+    }),
+    robotsTxt(),
+  ],
   vite: {
     plugins: [tailwindcss()]
   }

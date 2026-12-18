@@ -1,21 +1,58 @@
 ---
 import ExternalLink from "./icons/ExternalLink.astro";
-import LinkButton from "./LinkButton.astro";
 import { getLocaleFromPath } from "@/i18n/utils";
+import type { TranslationDictionary } from "@/i18n/ui";
 
+interface Props {
+  labels: TranslationDictionary["projects"];
+}
+const { labels } = Astro.props;
 const locale = getLocaleFromPath(Astro.url.pathname);
 const languages = new Intl.DisplayNames(locale, { type: "language" });
-const channels = [
-  { language: "it", url: "https://www.youtube.com/@titoslingoverseitalian" },
-  { language: "es", url: "https://www.youtube.com/@titoslingoverseSpanish" },
-  { language: "fr", url: "https://www.youtube.com/@titoslingoversefrancais" },
-  { language: "en", url: "https://www.youtube.com/@titoslingoverseenglish" },
+const shorts = [
+  { language: "en", id: "5XouGIMRFkQ" },
+  { language: "fr", id: "Ko3Dosawi2Y" },
+  { language: "it", id: "eVS3_PmSSyo" },
+  { language: "es", id: "5QwTyjRvwCM" },
+];
+const groups = [
+  {
+    label: labels.watchShorts,
+    variant: "primary",
+    links: shorts.map(({ language, id }) => ({
+      label: languages.of(language),
+      url: `https://youtube.com/shorts/${id}`,
+    })),
+  },
+  {
+    label: labels.socialLinks,
+    variant: "secondary",
+    links: [
+      { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61593969852142" },
+      { label: "Instagram", url: "https://www.instagram.com/titos_lingoverse" },
+      { label: "TikTok", url: "https://www.tiktok.com/@the_lingoverse" },
+    ],
+  },
 ];
 ---
 
-{channels.map(({ language, url }) => (
-  <LinkButton href={url}>
-    {languages.of(language)}
-    <ExternalLink class="size-4" aria-hidden="true" />
-  </LinkButton>
+{groups.map(({ label, variant, links }) => (
+  <details name="lingoverse-links" class="group relative">
+    <summary class="action-button cursor-pointer list-none [&::-webkit-details-marker]:hidden" data-variant={variant}>
+      {label}
+      <svg viewBox="0 0 20 20" fill="none" class="size-4 group-open:rotate-180" aria-hidden="true">
+        <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </summary>
+    <ul aria-label={label} class="absolute top-full left-0 z-30 mt-1 w-full min-w-24 rounded-xl border border-gray-300 bg-gray-50 p-1 shadow-lg dark:border-slate-500 dark:bg-slate-800">
+      {links.map(({ label, url }) => (
+        <li>
+          <a href={url} target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 py-1 text-sm text-gray-800 underline-offset-4 hover:bg-gray-200 hover:underline dark:text-gray-100 dark:hover:bg-slate-700">
+            {label}
+            <ExternalLink class="size-3.5 shrink-0" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
 ))}

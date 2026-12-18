@@ -1,162 +1,57 @@
 ---
-import SunIcon from "./icons/Sun.astro"
-import MoonIcon from "./icons/Moon.astro"
-import SystemIcon from "./icons/System.astro"
+import SunIcon from "./icons/Sun.astro";
+import MoonIcon from "./icons/Moon.astro";
 import { useTranslations } from "@/i18n/utils";
 
 const t = useTranslations(Astro.url.pathname);
-
-const THEMES = [
-  { key: "light", label: t.theme.light },
-  { key: "dark", label: t.theme.dark },
-  { key: "system", label: t.theme.system },
-]
 ---
 
-<div class="relative ml-1 mr-1">
+<div class="relative @[42rem]/header:mx-1">
   <button
     id="theme-toggle-btn"
     type="button"
-    aria-expanded="false"
-    aria-controls="themes-menu"
-    class="flex size-11 items-center justify-center rounded-full transition hover:text-amber-800 sm:size-auto sm:hover:scale-125 dark:hover:text-amber-300"
+    aria-label={t.theme.darkMode}
+    aria-pressed="false"
+    class="flex size-[44px] items-center justify-center rounded-full transition-colors hover:bg-slate-200 hover:text-amber-800 @[42rem]/header:pointer-fine:size-8 dark:hover:bg-slate-800 dark:hover:text-amber-300"
   >
-    <span class="sr-only">{t.theme.chooseTheme}</span>
-    <SunIcon id="light" class="theme-toggle-icon size-5 transition-all" />
-    <MoonIcon
-      id="dark"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
-    <SystemIcon
-      id="system"
-      class="theme-toggle-icon absolute size-5 transition-all"
-    />
+    <MoonIcon class="size-[20px] dark:hidden" aria-hidden="true" />
+    <SunIcon class="hidden size-[20px] dark:block" aria-hidden="true" />
   </button>
-  <div
-    id="themes-menu"
-    class="absolute right-0 top-full z-10 mt-2 hidden min-w-32 origin-top-right rounded-md border border-gray-200 bg-white p-1 text-sm shadow-lg dark:border-gray-700 dark:bg-gray-900"
-  >
-    <ul>
-      {
-        THEMES.map((theme) => (
-          <li>
-            <button type="button" data-theme={theme.key} class="themes-menu-option block w-full rounded-sm px-2 py-1.5 text-left hover:bg-gray-100 dark:hover:bg-gray-800">
-              {theme.label}
-            </button>
-          </li>
-        ))
-      }
-    </ul>
-  </div>
 </div>
 
-<style>
-  #themes-menu.open {
-    display: block;
-
-  }
-
-</style>
-
 <script>
-  type ThemePreference = "dark" | "light" | "system"
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  const storageKey = "theme";
+  let preference = localStorage.getItem(storageKey);
 
-  const DARK: ThemePreference = "dark"
-  const LIGHT: ThemePreference = "light"
-  const SYSTEM: ThemePreference = "system"
-  const THEME_STORAGE_KEY = "theme"
+  const isDark = () =>
+    preference === "dark" || (preference !== "light" && systemTheme.matches);
 
-  let remove: (() => void) | null = null
-  const matchMedia = window.matchMedia("(prefers-color-scheme: dark)")
+  const applyTheme = () => {
+    const dark = isDark();
+    document.documentElement.classList.toggle("dark", dark);
+    document.getElementById("theme-toggle-btn")?.setAttribute("aria-pressed", String(dark));
+  };
 
-  const getThemePreference = (): ThemePreference => {
-    if (typeof localStorage !== "undefined") {
-      return (localStorage.getItem(THEME_STORAGE_KEY) as ThemePreference) ?? SYSTEM
+  applyTheme();
+  systemTheme.addEventListener("change", applyTheme);
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest("#theme-toggle-btn")) return;
+
+    preference = isDark() ? "light" : "dark";
+    localStorage.setItem(storageKey, preference);
+    applyTheme();
+  });
+
+  document.addEventListener("astro:before-swap", (event) => {
+    event.newDocument.documentElement.classList.toggle("dark", isDark());
+  });
+
+  document.addEventListener("astro:after-swap", () => {
+    applyTheme();
+    if (!window.location.hash) {
+      window.scrollTo({ left: 0, top: 0, behavior: "instant" });
     }
-
-    return matchMedia.matches ? DARK : LIGHT
-  }
-
-  const updateIcon = (themePreference: ThemePreference): void => {
-    document.querySelectorAll<HTMLElement>(".theme-toggle-icon").forEach((element) => {
-      element.style.scale = element.id === themePreference ? "1" : "0"
-    })
-  }
-
-  const updateTheme = (): void => {
-    if (remove != null) {
-      remove()
-    }
-    matchMedia.addEventListener("change", updateTheme)
-    remove = () => {
-      matchMedia.removeEventListener("change", updateTheme)
-    }
-
-    const themePreference = getThemePreference()
-    const isDark =
-      themePreference === DARK ||
-      (themePreference === SYSTEM && matchMedia.matches)
-
-    updateIcon(themePreference)
-    document.documentElement.classList.toggle("dark", isDark)
-  }
-
-  updateTheme()
-
-  let abortController: AbortController | null = null
-
-  const getElements = () => {
-    const themesMenu = document.getElementById("themes-menu") as HTMLDivElement | null
-    const themeToggleButton = document.getElementById("theme-toggle-btn") as HTMLButtonElement | null
-    return { themesMenu, themeToggleButton }
-  }
-
-  const attachListeners = () => {
-    abortController?.abort()
-    abortController = new AbortController()
-    const { signal } = abortController
-    const { themesMenu, themeToggleButton } = getElements()
-
-    if (!themesMenu || !themeToggleButton) {
-      return
-    }
-
-    const setOpen = (open: boolean) => {
-      themesMenu.classList.toggle("open", open)
-      themeToggleButton.setAttribute("aria-expanded", String(open))
-    }
-
-    document.addEventListener("click", () => setOpen(false), { signal })
-    themeToggleButton.addEventListener("click", (event) => {
-      event.stopPropagation()
-      setOpen(!themesMenu.classList.contains("open"))
-    }, { signal })
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && themesMenu.classList.contains("open")) {
-        setOpen(false)
-        themeToggleButton.focus()
-      }
-    }, { signal })
-
-    themesMenu.querySelectorAll<HTMLButtonElement>(".themes-menu-option").forEach((element) => {
-      element.addEventListener("click", () => {
-        const theme = element.dataset.theme as ThemePreference
-        if (!theme) {
-          return
-        }
-        localStorage.setItem(THEME_STORAGE_KEY, theme)
-        updateTheme()
-        setOpen(false)
-        themeToggleButton.focus()
-      }, { signal })
-    })
-  }
-
-  attachListeners()
-
-  document.addEventListener('astro:after-swap', () => {
-    updateTheme();
-    attachListeners();
-    window.scrollTo({ left: 0, top: 0, behavior: 'instant' });
-  })
+  });
 </script>

@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import personalImage from "@/assets/personal-image.webp";
 import ArrowRight from "@/components/icons/ArrowRight.astro";
 import Badge from "@/components/Badge.astro";
+import ColombiaFlag from "@/components/icons/ColombiaFlag.astro";
 import GitHubIcon from "@/components/icons/GitHub.astro";
 import LinkedInIcon from "@/components/icons/LinkedIn.astro";
 import CVIcon from "@/components/icons/CV.astro";
@@ -12,7 +15,7 @@ import { getLocaleFromPath, localePath, useTranslations, withBase } from "@/i18n
 const t = useTranslations(Astro.url.pathname);
 ---
 
-<div class="max-w-xl">
+<div class="max-w-2xl">
   <div class="anim-fade-in flex gap-4 mb-6 items-center">
     <!-- Avatar with ambient glow -->
     <div class="relative shrink-0">
@@ -21,10 +24,14 @@ const t = useTranslations(Astro.url.pathname);
         aria-hidden="true"
       >
       </div>
-      <img
-        class="relative rounded-full size-28 object-cover shadow-lg ring-1 ring-amber-600/50 dark:ring-amber-300/50 sm:size-32 md:size-36 ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
-        src={withBase("/personal_image.webp")}
+      <Image
+        class="relative rounded-full size-[112px] object-cover shadow-lg ring-1 ring-amber-600/50 dark:ring-amber-300/50 sm:size-[128px] md:size-[144px] ring-offset-2 ring-offset-gray-50 dark:ring-offset-gray-950"
+        src={personalImage}
         alt={t.hero.imageAlt}
+        width={288}
+        height={288}
+        loading="eager"
+        fetchpriority="high"
       />
     </div>
     <a
@@ -46,13 +53,17 @@ const t = useTranslations(Astro.url.pathname);
   <p
     class="anim-fade-in anim-delay-2 mt-3 max-w-xl text-lg leading-relaxed md:mt-4 md:min-h-[4lh] text-gray-800 dark:[&>strong]:text-amber-200 [&>strong]:text-amber-800 [&>strong]:font-semibold dark:text-gray-300"
   >
-    <strong>{t.hero.role}</strong> {t.hero.introPrefix} 🇨🇴 - {t.hero.introMiddle} <strong>{t.hero.introFocus}</strong> {t.hero.introSuffix}
+    <strong>{t.hero.role}</strong> {t.hero.introPrefix} <ColombiaFlag class="inline-block size-[1.1em] align-[-0.15em]" /> - {t.hero.introMiddle} <strong>{t.hero.introFocus}</strong> {t.hero.introSuffix}
   </p>
 
   <nav
     class="anim-fade-in anim-delay-3 mt-6 flex flex-wrap gap-2.5"
     aria-label={t.hero.socialAriaLabel}
   >
+    <SocialButton href={withBase("/CV-Julian-Lozano.pdf")} variant="primary" download>
+      <CVIcon class="size-4" />
+      CV
+    </SocialButton>
     <SocialButton href={localePath(getLocaleFromPath(Astro.url.pathname), "/#projects")} target="_self">
       {t.nav.projects}
       <ArrowRight class="size-4" aria-hidden="true" />
@@ -68,10 +79,6 @@ const t = useTranslations(Astro.url.pathname);
     <SocialButton href="https://github.com/jlozanopenagos">
       <GitHubIcon class="size-4" />
       GitHub
-    </SocialButton>
-    <SocialButton href={withBase("/CV-Julian-Lozano.pdf")} variant="amber" download>
-      <CVIcon class="size-4" />
-      CV
     </SocialButton>
   </nav>
 </div>

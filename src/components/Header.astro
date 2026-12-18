@@ -37,32 +37,32 @@ const navItems = [
 ---
 
 <header
-  class="fixed inset-x-0 top-0 z-40 mt-4 px-2"
+  class="fixed inset-x-0 top-0 z-40 mt-4 px-2 @container/header"
 >
   <nav
-    class="header-nav relative mx-auto flex w-full max-w-sm items-center justify-between gap-x-0 sm:gap-x-1 rounded-full border border-transparent px-2 py-1 text-sm font-medium text-gray-600 max-sm:border-gray-200 max-sm:bg-gray-50 max-sm:shadow-sm sm:w-max sm:min-w-[37.5rem] sm:max-w-none sm:justify-center sm:px-4 sm:py-1.5 dark:text-gray-300 dark:max-sm:border-gray-800 dark:max-sm:bg-gray-950"
+    class="header-nav relative mx-auto flex w-full max-w-sm flex-wrap items-center justify-between gap-x-0 @[42rem]/header:gap-x-1 rounded-full border border-transparent px-[8px] py-[4px] text-sm font-medium text-gray-600 @max-[42rem]/header:border-gray-200 @max-[42rem]/header:bg-gray-50 @max-[42rem]/header:shadow-sm @[42rem]/header:w-max @[42rem]/header:min-w-[37.5rem] @[42rem]/header:max-w-none @[42rem]/header:justify-center @[42rem]/header:px-4 @[42rem]/header:py-1.5 dark:text-gray-300 dark:@max-[42rem]/header:border-gray-800 dark:@max-[42rem]/header:bg-gray-950"
   >
     {
       navItems.map((link) => (
         <a
-          class:list={["nav-link relative shrink-0 items-center justify-center rounded-full transition-colors hover:text-amber-800 dark:hover:text-amber-300", link.label === "home" ? "inline-flex min-h-11 px-2.5 sm:min-h-0 sm:px-3 sm:py-1.5" : "hidden px-3 py-1.5 sm:inline-flex"]}
+          class:list={["nav-link relative shrink-0 items-center justify-center rounded-full transition-colors hover:text-amber-800 dark:hover:text-amber-300", link.label === "home" ? "inline-flex min-h-[44px] px-[10px] @[42rem]/header:pointer-fine:min-h-0 @[42rem]/header:px-3 @[42rem]/header:py-1.5" : "hidden min-h-[44px] px-3 py-1.5 @[42rem]/header:inline-flex pointer-fine:min-h-0"]}
           aria-label={link.title}
           data-section-link={link.label}
           href={link.url}
           target={link.url.startsWith("mailto:") ? "_blank" : undefined}
           rel={link.url.startsWith("mailto:") ? "noopener noreferrer" : undefined}
         >
-          {link.label === "home" ? <HomeIcon class="size-5" aria-hidden="true" /> : link.title}
+          {link.label === "home" ? <HomeIcon class="size-[20px]" aria-hidden="true" /> : link.title}
         </a>
       ))
     }
-    <div class="flex shrink-0 items-center gap-1 sm:ml-2 sm:border-l sm:border-gray-300/30 sm:pl-2 dark:sm:border-white/10">
+    <div class="flex shrink-0 items-center gap-[2px] @[42rem]/header:gap-1 @[42rem]/header:ml-2 @[42rem]/header:border-l @[42rem]/header:border-gray-300/30 @[42rem]/header:pl-2 dark:@[42rem]/header:border-white/10">
       <span class="sr-only">{t.nav.languageLabel}</span>
       {
         locales.map((locale) => (
           <a
             href={localePath(locale)}
-            class={`inline-flex min-h-11 min-w-9 items-center justify-center rounded-md px-1.5 text-xs transition-colors sm:min-h-0 sm:min-w-0 sm:py-1 ${locale === currentLocale ? "text-amber-800 dark:text-amber-300 bg-amber-500/15" : "hover:text-amber-800 dark:hover:text-amber-300"}`}
+            class={`inline-flex min-h-[44px] min-w-[36px] items-center justify-center rounded-md px-1.5 text-xs transition-colors @[42rem]/header:pointer-fine:min-h-0 @[42rem]/header:pointer-fine:min-w-0 @[42rem]/header:py-1 ${locale === currentLocale ? "text-amber-800 dark:text-amber-300 bg-amber-500/15" : "hover:text-amber-800 dark:hover:text-amber-300"}`}
             aria-current={locale === currentLocale ? "page" : undefined}
             aria-label={localeLabels[locale]}
           >
@@ -71,17 +71,17 @@ const navItems = [
         ))
       }
     </div>
-    <div class="shrink-0 sm:ml-2 sm:border-l sm:border-gray-300/30 sm:pl-2 dark:sm:border-white/10">
+    <div class="shrink-0 @[42rem]/header:ml-2 @[42rem]/header:border-l @[42rem]/header:border-gray-300/30 @[42rem]/header:pl-2 dark:@[42rem]/header:border-white/10">
       <ThemeToggle />
     </div>
-    <details class="sm:hidden" data-mobile-menu>
-      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-full px-2.5 hover:text-amber-800 dark:hover:text-amber-300">
+    <details class="@[42rem]/header:hidden" data-mobile-menu>
+      <summary class="flex min-h-[44px] cursor-pointer list-none items-center gap-[4px] rounded-full px-[6px] hover:text-amber-800 dark:hover:text-amber-300">
         {t.nav.menu}
-        <svg viewBox="0 0 20 20" fill="none" class="size-4" aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" class="size-[16px]" aria-hidden="true">
           <path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </summary>
-      <ul class="absolute inset-x-0 top-full mt-2 space-y-1 rounded-2xl border border-gray-200 bg-gray-50 p-2 shadow-lg dark:border-gray-800 dark:bg-gray-950">
+      <ul class="absolute inset-x-0 top-full mt-2 max-h-[70dvh] space-y-1 overflow-y-auto rounded-2xl border border-gray-200 bg-gray-50 p-2 shadow-lg dark:border-gray-800 dark:bg-gray-950">
         {navItems.slice(1).map((link) => (
           <li>
             <a
@@ -162,7 +162,7 @@ const navItems = [
     --nav-ring-active: rgb(255 255 255 / 0.05);
   }
 
-  @media (min-width: 40rem) {
+  @container header (width >= 42rem) {
     .header-nav {
       animation: nav-appear 1s linear both;
       animation-timeline: scroll();

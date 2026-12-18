@@ -44,7 +44,12 @@ export type TranslationDictionary = {
   projects: {
     code: string;
     preview: string;
+    moreDetails: string;
+    watchShorts: string;
+    socialLinks: string;
     imagePending: string;
+    previousImage: string;
+    nextImage: string;
   };
   footer: {
     basedOn: string;
@@ -52,10 +57,7 @@ export type TranslationDictionary = {
     contact: string;
   };
   theme: {
-    chooseTheme: string;
-    light: string;
-    dark: string;
-    system: string;
+    darkMode: string;
   };
 };
 
@@ -110,7 +112,12 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Code",
       preview: "Preview",
+      moreDetails: "View details",
+      watchShorts: "Watch shorts",
+      socialLinks: "Social media",
       imagePending: "Screenshot pending",
+      previousImage: "Previous image",
+      nextImage: "Next image",
     },
     footer: {
       basedOn: "Based on a template by",
@@ -118,10 +125,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contact",
     },
     theme: {
-      chooseTheme: "choose theme",
-      light: "light",
-      dark: "dark",
-      system: "system",
+      darkMode: "dark mode",
     },
   },
   es: {
@@ -174,7 +178,12 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Código",
       preview: "Demo",
+      moreDetails: "Ver detalles",
+      watchShorts: "Ver shorts",
+      socialLinks: "Redes sociales",
       imagePending: "Captura pendiente",
+      previousImage: "Imagen anterior",
+      nextImage: "Imagen siguiente",
     },
     footer: {
       basedOn: "Basado en una plantilla de",
@@ -182,10 +191,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contacto",
     },
     theme: {
-      chooseTheme: "elegir tema",
-      light: "claro",
-      dark: "oscuro",
-      system: "sistema",
+      darkMode: "modo oscuro",
     },
   },
   fr: {
@@ -238,7 +244,12 @@ export const ui: Record<Locale, TranslationDictionary> = {
     projects: {
       code: "Code",
       preview: "Aperçu",
+      moreDetails: "Voir les détails",
+      watchShorts: "Voir les shorts",
+      socialLinks: "Réseaux sociaux",
       imagePending: "Capture à venir",
+      previousImage: "Image précédente",
+      nextImage: "Image suivante",
     },
     footer: {
       basedOn: "Basé sur un modèle de",
@@ -246,10 +257,7 @@ export const ui: Record<Locale, TranslationDictionary> = {
       contact: "Contact",
     },
     theme: {
-      chooseTheme: "choisir le thème",
-      light: "clair",
-      dark: "sombre",
-      system: "système",
+      darkMode: "mode sombre",
     },
   },
 };

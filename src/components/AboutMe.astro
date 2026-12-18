@@ -1,5 +1,7 @@
 ---
-import { useTranslations, withBase } from "@/i18n/utils";
+import { Image } from "astro:assets";
+import personalIllustration from "@/assets/personal-illustration.jpg";
+import { useTranslations } from "@/i18n/utils";
 
 const t = useTranslations(Astro.url.pathname);
 ---
@@ -24,5 +26,14 @@ const t = useTranslations(Astro.url.pathname);
     </a>
   </div>
 
-  <img width="200" height="200" src={withBase("/personal-illustration.jpg")} alt={t.about.imageAlt} class="order-1 aspect-square w-48 shrink-0 rotate-2 rounded-2xl object-cover ring-1 ring-gray-300 md:order-2 md:w-56 lg:w-64 dark:ring-gray-700 " style="object-position: 50% 50%">
+  <Image
+    src={personalIllustration}
+    alt={t.about.imageAlt}
+    width={512}
+    height={512}
+    format="webp"
+    loading="lazy"
+    class="order-1 aspect-square w-48 shrink-0 rotate-2 rounded-2xl object-cover ring-1 ring-gray-300 md:order-2 md:w-56 lg:w-64 dark:ring-gray-700"
+    style="object-position: 50% 50%"
+  />
 </article>

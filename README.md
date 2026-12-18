@@ -53,7 +53,6 @@ portfolio/
 |  |- styles/
 |  |  |- global.css             # Global Tailwind and shared styles
 |- astro.config.mjs             # Astro config, i18n, integrations
-|- tailwind.config.mjs          # Tailwind config
 |- tsconfig.json
 |- package.json
 ```
@@ -92,6 +91,9 @@ To update portfolio content:
 - Projects section content:
 	- Edit `src/data/projects.en.json`, `src/data/projects.es.json`, `src/data/projects.fr.json`.
 	- Add/update project images in `public/projects/`.
+	- Multiple images for a project carousel can be added either by:
+		1. Placing numbered files with the same base name (e.g. `tmv-1.webp`, `tmv-2.webp`) or inside a matching subfolder (`public/projects/tmv/01.webp`, `02.webp`) — auto-discovered across all locales without editing JSON files.
+		2. Defining an explicit `"images": ["/projects/...", "/projects/..."]` array on the project entry in `src/data/projects.*.json`.
 
 Tip: keep the same data structure across all locale JSON files to avoid rendering issues.
 
@@ -99,7 +101,5 @@ Tip: keep the same data structure across all locale JSON files to avoid renderin
 
 - The project uses Astro View Transitions (`ClientRouter`) for smooth navigation.
 
-- Emoji rendering is handled with Twemoji in `Layout.astro` and re-parsed on page load events.
-
-- Robots.txt is generated via `astro-robots-txt` integration.
+- Sitemap and robots.txt are generated via `@astrojs/sitemap` and `astro-robots-txt` integrations.
 

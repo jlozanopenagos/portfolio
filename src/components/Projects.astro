@@ -1,100 +1,15 @@
 ---
-import { existsSync } from "node:fs";
-import { resolve } from "node:path";
-import AstroIcon from "./icons/AstroLogo.astro";
-import Tailwind from "./icons/Tailwind.astro";
-import CSS from "./icons/CSS.astro";
-import HTML5 from "./icons/HTML5.astro";
-import JavaScript from "./icons/JavaScript.astro";
-import TypeScript from "./icons/TypeScript.astro";
-import Python from "./icons/Python.astro";
-import GitHub from "./icons/GitHub.astro"
-import ExternalLink from "./icons/ExternalLink.astro"
-import LinkButton from "./LinkButton.astro";
-import ShortsChannelLinks from "./ShortsChannelLinks.astro";
-import projectsEn from "@/data/projects.en.json";
-import projectsEs from "@/data/projects.es.json";
-import projectsFr from "@/data/projects.fr.json";
-import { getLocaleFromPath, useTranslations, withBase } from "@/i18n/utils";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { getLocaleFromPath, useTranslations } from "@/i18n/utils";
+import { getProjectsByLocale } from "@/utils/projects";
 
 const locale = getLocaleFromPath(Astro.url.pathname);
 const t = useTranslations(Astro.url.pathname);
-const projectsByLocale = {
-  en: projectsEn,
-  es: projectsEs,
-  fr: projectsFr,
-};
-const projectsData = projectsByLocale[locale];
-
-const TAGS: Record<string, { name: string; color: string; icon?: typeof AstroIcon }> = {
-  ASTRO: { name: "Astro", color: "bg-[#FAA275] text-gray-950", icon: AstroIcon },
-  TAILWIND: { name: "Tailwind CSS", color: "bg-[#003159] text-white", icon: Tailwind },
-  CSS: { name: "CSS", color: "bg-[#306A67] text-white", icon: CSS },
-  HTML: { name: "HTML5", color: "bg-[#334195] text-white", icon: HTML5 },
-  JAVASCRIPT: { name: "JavaScript", color: "bg-[#2F2F2F] text-white", icon: JavaScript },
-  TYPESCRIPT: { name: "TypeScript", color: "bg-[#1E3A8A] text-white", icon: TypeScript },
-  PYTHON: { name: "Python", color: "bg-[#885A5A] text-white", icon: Python },
-  JAVA: { name: "Java", color: "bg-red-800 text-white" },
-  SPRING: { name: "Spring Boot", color: "bg-green-800 text-white" },
-  MYSQL: { name: "MySQL", color: "bg-sky-900 text-white" },
-  SELENIUM: { name: "Selenium", color: "bg-emerald-900 text-white" },
-  POSTMAN: { name: "Postman", color: "bg-orange-800 text-white" },
-  COMFYUI: { name: "ComfyUI", color: "bg-violet-800 text-white" },
-  APPS_SCRIPT: { name: "Google Apps Script", color: "bg-blue-900 text-white" },
-  GOOGLE_SHEETS: { name: "Google Sheets", color: "bg-green-800 text-white" },
-  GEMINI: { name: "Gemini", color: "bg-indigo-800 text-white" },
-  YOUTUBE_SHORTS: { name: "YouTube Shorts", color: "bg-red-800 text-white" },
-  FFMPEG: { name: "FFmpeg", color: "bg-lime-900 text-white" },
-};
-
-const PROJECTS = projectsData.map((project) => ({
-  ...project,
-  containImage: ["/projects/titos-lingoverse.webp", "/projects/portfolio.webp"].includes(project.image),
-  showChannels: "channels" in project && project.channels,
-  id: project.image === "/projects/pocket_professor.webp" ? "pocket-professor" : undefined,
-  image: existsSync(resolve("public", "." + project.image)) ? withBase(project.image) : undefined,
-  tags: project.tags.map((key) => TAGS[key]),
-}))
+const projects = getProjectsByLocale(locale);
 ---
 
 <div class="grid gap-x-10 gap-y-12 md:grid-cols-2 md:gap-y-0">
-  {PROJECTS.map(({ id, image, title, description, tags, link, github, showChannels, containImage }) => (
-    <article id={id} class="flex min-w-0 scroll-mt-24 flex-col border-t border-gray-300 pt-5 md:row-span-5 md:grid md:grid-rows-subgrid md:items-start dark:border-gray-700">
-      <h3 class="text-xl font-bold leading-tight text-gray-900 md:text-[1.375rem] dark:text-gray-100">{title}</h3>
-      <p class="mt-2 line-clamp-4 text-base leading-6 md:h-24 wrap-anywhere text-gray-700 dark:text-gray-300">{description}</p>
-
-      <div class="mt-5 aspect-video w-full overflow-hidden rounded-xl border border-gray-300 bg-gray-100 dark:border-gray-700 dark:bg-gray-950">
-        {image ? (
-          <img alt="" class:list={["block size-full", containImage ? "object-contain" : "object-cover object-top"]} loading="lazy" src={image} />
-        ) : (
-          <div class="grid h-full place-items-center px-4 text-center text-sm font-medium text-gray-600 dark:text-gray-300">
-            {t.projects.imagePending}
-          </div>
-        )}
-      </div>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        {tags.map(({ name, color, icon: Icon }) => (
-          <li class:list={["inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.8125rem] font-medium", color]}>
-            {Icon && <Icon class="size-4" aria-hidden="true" />}
-            {name}
-          </li>
-        ))}
-      </ul>
-      <footer class="mt-4 flex flex-wrap gap-2.5 md:pb-12">
-        {link && (
-          <LinkButton href={link} variant={github ? "primary" : "neutral"}>
-            <ExternalLink class="size-4" aria-hidden="true" />
-            {t.projects.preview}
-          </LinkButton>
-        )}
-        {github && (
-          <LinkButton href={github}>
-            <GitHub class="size-5" aria-hidden="true" />
-            {t.projects.code}
-          </LinkButton>
-        )}
-        {showChannels && <ShortsChannelLinks />}
-      </footer>
-    </article>
+  {projects.map((project) => (
+    <ProjectCard project={project} labels={t.projects} />
   ))}
 </div>
